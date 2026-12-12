@@ -4,3 +4,4 @@
 id_*
 .my.cnf
 *.tmp
+.DS_Store
