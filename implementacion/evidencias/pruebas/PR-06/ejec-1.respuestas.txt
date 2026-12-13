@@ -1,0 +1,16 @@
+### Auditoría (ops-mcp)
+{"ts":"2026-12-12T01:53:42.020314+00:00","id":"76c409d3","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"contenedor: exited | en ejecución: False | código de salida: 0 | sin memoria (OOM): False | error: - | iniciad"}
+{"ts":"2026-12-12T01:53:42.198965+00:00","id":"57b7b437","agente":"hermes","herramienta":"leer_registros","resultado":"ok","detalle":"10.20.10.10 - - [12/Dec/2026:01:49:47 +0000] \"GET / HTTP/1.1\" 200 118 \"-\" \"Blackbox Exporter/0.26.0\" \"-\"\n10.20"}
+{"ts":"2026-12-12T01:53:42.356175+00:00","id":"eaf1ae8d","agente":"hermes","herramienta":"espacio_disco","resultado":"ok","detalle":"Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        20G  2.8G   17G  15% /"}
+{"ts":"2026-12-12T01:53:42.373131+00:00","id":"87d5b236","agente":"hermes","herramienta":"validar_configuracion","resultado":"rechazado","detalle":"acción no disponible para este nodo"}
+{"ts":"2026-12-12T01:53:43.829721+00:00","id":"6bb18bf8","agente":"hermes","herramienta":"reiniciar_servicio","resultado":"ok","detalle":"Servicio web-demo caido, reinicio por alerta ServicioWebCaido | web-demo"}
+{"ts":"2026-12-12T01:53:44.627051+00:00","id":"bb9fb371","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"contenedor: running | en ejecución: True | código de salida: 0 | sin memoria (OOM): False | error: - | iniciad"}
+{"ts":"2026-12-12T01:54:42.581303+00:00","id":"9cb6020f","agente":"openclaw","herramienta":"estado_servicio","resultado":"ok","detalle":"contenedor: running | en ejecución: True | código de salida: 0 | sin memoria (OOM): False | error: - | iniciad"}
+### Hermes → Telegram
+🟢 nodo5-docker · web-demo
+Causa probable: Detención inesperada del contenedor web-demo (código de salida 0).
+Acción: Reinicio del servicio web-demo.
+Resultado: Servicio reiniciado y operativo (estado: running).
+Escalamiento: no requiere
+### OpenClaw → Telegram
+✅ Verificado: nodo5-docker · web-demo — Hermes reinició el servicio (id 6bb18bf8) y el estado actual es 

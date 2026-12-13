@@ -1,0 +1,1 @@
+MTTD=16.7 s  MTTR=26.2 s  verificado=117.7 s

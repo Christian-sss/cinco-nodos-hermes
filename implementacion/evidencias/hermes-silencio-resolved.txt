@@ -1,0 +1,5 @@
+[{'field': 'payload.status', 'equals': 'firing'}]
+1. (Solo recibes alertas en estado firing; la resolución la confirma OpenClaw.)
+active
+resolved -> HTTP 200
+2026-12-12 02:45:25,065 INFO gateway.platforms.webhook: [webhook] filtered event=unknown route=alertas

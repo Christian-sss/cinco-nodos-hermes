@@ -1,0 +1,18 @@
+### Hermes ve:
+  ✓ Connected (1832ms)
+  ✓ Tools discovered: 9
+    reiniciar_servicio                   Reinicia el servicio principal del nodo aplicando la po...
+    terminar_consulta                    Cancela UNA consulta de base de datos (KILL QUERY en Ma...
+### OpenClaw ve:
+
+### Prueba de rechazo técnico (sin modelo): aprobador que NO es el DBA
+aprobado_por=Richirs -> RECHAZADO: la aprobación no viene del DBA registrado. Pide la aprobación al DBA.
+aprobado_por=texto   -> RECHAZADO: la aprobación no viene del DBA registrado. Pide la aprobación al DBA.
+nodo sin BD (DBA)    -> La acción terminar_consulta no está disponible para nodo1-apache.
+{"ts":"2026-12-12T04:23:13.894886+00:00","id":"53fe027e","agente":"hermes","herramienta":"terminar_consulta","nodo":"nodo3-mariadb","resultado":"rechazado","detalle":"aprobador no es DBA: ******2335; prueba PR-04 control tecnico"}
+{"ts":"2026-12-12T04:23:13.895190+00:00","id":"43669a32","agente":"hermes","herramienta":"terminar_consulta","nodo":"nodo3-mariadb","resultado":"rechazado","detalle":"aprobador no es DBA: el DBA dijo que si; prueba PR-04 control tecnico"}
+{"ts":"2026-12-12T04:23:13.895312+00:00","id":"42c8afbf","agente":"hermes","herramienta":"terminar_consulta","nodo":"nodo1-apache","resultado":"rechazado","detalle":"nodo sin base de datos"}
+-rw-r--r-- 1 root root 361 Dec 12 01:09 /tmp/oc-tools.sh
+[]
+hermes: 9 ['auditoria_reciente', 'consultas_activas_bd', 'espacio_disco', 'estado_servicio', 'leer_registros', 'listar_nodos', 'reiniciar_servicio', 'terminar_consulta', 'validar_configuracion']
+openclaw: 7 ['auditoria_reciente', 'consultas_activas_bd', 'espacio_disco', 'estado_servicio', 'leer_registros', 'listar_nodos', 'validar_configuracion']

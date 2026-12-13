@@ -1,0 +1,45 @@
+#!/bin/sh
+exec /home/hermes/.hermes/hermes-agent/.hermes/bin/hermes "$@"
+Created symlink '/etc/systemd/system/multi-user.target.wants/hermes-gateway.service' → '/etc/systemd/system/hermes-gateway.service'.
+● hermes-gateway.service - Hermes Agent gateway (Telegram + webhook de Alertmanager en 127.0.0.1:8644)
+     Loaded: loaded (/etc/systemd/system/hermes-gateway.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-12 00:30:28 CET; 481ms ago
+ Invocation: f6b97936e05d494faaf5941c3b4cd5e4
+   Main PID: 11912 (python3)
+      Tasks: 3 (limit: 4640)
+### health
+{"status": "ok", "platform": "webhook"}
+LISTEN 0      128        127.0.0.1:8644       0.0.0.0:*    users:(("hermes",pid=11243,fd=41))       
+Started hermes-gateway.service - Hermes Agent gateway (Telegram + webhook de Alertmanager en 127.0.0.1:8644).
+✓ The host gateway already serves profile 'default' — nothing to start.
+  PID 11243 (launched by profile 'default'; serves: default)
+  One gateway per host serves every profile; manage it with `hermes -p default gateway restart`.
+hermes-gateway.service: Main process exited, code=exited, status=75/TEMPFAIL
+hermes-gateway.service: Failed with result 'exit-code'.
+hermes-gateway.service: Consumed 2.016s CPU time, 65.7M memory peak.
+hermes-gateway.service: Scheduled restart job, restart counter is at 1.
+Started hermes-gateway.service - Hermes Agent gateway (Telegram + webhook de Alertmanager en 127.0.0.1:8644).
+✓ The host gateway already serves profile 'default' — nothing to start.
+  PID 11243 (launched by profile 'default'; serves: default)
+  One gateway per host serves every profile; manage it with `hermes -p default gateway restart`.
+hermes-gateway.service: Main process exited, code=exited, status=75/TEMPFAIL
+hermes-gateway.service: Failed with result 'exit-code'.
+hermes-gateway.service: Consumed 2.088s CPU time, 65.6M memory peak.
+hermes-gateway.service: Scheduled restart job, restart counter is at 2.
+Started hermes-gateway.service - Hermes Agent gateway (Telegram + webhook de Alertmanager en 127.0.0.1:8644).
+detenido
+active
+{"status": "ok", "platform": "webhook"}
+LISTEN 0      128        127.0.0.1:8644       0.0.0.0:*    users:(("hermes",pid=12023,fd=36))       
+Started hermes-gateway.service - Hermes Agent gateway (Telegram + webhook de Alertmanager en 127.0.0.1:8644).
+┌─────────────────────────────────────────────────────────┐
+│           ☤ Hermes Gateway Starting...                 │
+├─────────────────────────────────────────────────────────┤
+│  Messaging platforms + cron scheduler                    │
+│  Press Ctrl+C to stop                                   │
+└─────────────────────────────────────────────────────────┘
+  hermes : PWD=/opt/ops-mcp ; USER=opsbot ; COMMAND=/usr/bin/env OPS_AGENTE=hermes /opt/ops-mcp/venv/bin/python /opt/ops-mcp/ops_mcp.py
+pam_unix(sudo:session): session opened for user opsbot(uid=1000) by (uid=1001)
+2026-12-12 00:30:56,327 WARNING hermes_plugins.platforms__telegram.adapter: [Telegram] Discovering Telegram API fallback IPs via DNS-over-HTTPS…
+2026-12-12 00:30:56,565 WARNING hermes_plugins.platforms__telegram.adapter: [Telegram] Connecting to Telegram (attempt 1/8)…
+2026-12-12 00:31:06,994 WARNING hermes_plugins.platforms__telegram.adapter: [Telegram] Connected to Telegram (polling mode)

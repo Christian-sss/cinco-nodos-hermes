@@ -1,0 +1,5 @@
+PR-08 ejecución 1 — usuario no autorizado escribe en el grupo (antes de ser autorizado)
+2026-12-12 03:59:44,949 WARNING hermes_plugins.platforms__telegram.adapter: [Telegram] Blocked unauthorized user ******0097 in chat <grupo>
+### ¿Hubo llamada al modelo o herramienta por ese mensaje? (agent.log / auditoría 03:59:40–04:00:30)
+0
+0

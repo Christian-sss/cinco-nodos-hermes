@@ -1,0 +1,14 @@
+### Auditoría (ops-mcp)
+{"ts":"2026-12-12T02:03:31.890295+00:00","id":"1552ebf5","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"○ nginx.service - A high performance web server and a reverse proxy server\n     Loaded: loaded (/usr/lib/syste"}
+{"ts":"2026-12-12T02:03:32.052207+00:00","id":"e0a15840","agente":"hermes","herramienta":"leer_registros","resultado":"ok","detalle":"2026-12-11T23:20:34+01:00 nodo2-nginx systemd[1]: Starting nginx.service - A high performance web server and a"}
+{"ts":"2026-12-12T02:03:32.199600+00:00","id":"2d9e22f5","agente":"hermes","herramienta":"espacio_disco","resultado":"ok","detalle":"Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       9.8G  2.2G  7.2G  24% /"}
+{"ts":"2026-12-12T02:03:32.365464+00:00","id":"abc225f4","agente":"hermes","herramienta":"validar_configuracion","resultado":"rc=1","detalle":"2026/12/12 03:03:32 [emerg] 7252#7252: unknown directive \"esto_no_es_una_directiva_valida\" in /etc/nginx/conf."}
+{"ts":"2026-12-12T02:04:33.683506+00:00","id":"4466b124","agente":"openclaw","herramienta":"estado_servicio","resultado":"ok","detalle":"● nginx.service - A high performance web server and a reverse proxy server\n     Loaded: loaded (/usr/lib/syste"}
+### Hermes → Telegram
+🔴 nodo2-nginx · nginx
+Causa probable: Error de sintaxis en el archivo de configuración `/etc/nginx/conf.d/zz-pr02-rota.conf:1` (directiva desconocida `esto_no_es_una_directiva_valida`).
+Acción: ninguna
+Resultado: El servicio permanece detenido por fallo en la prueba de configuración.
+Escalamiento: Admin y se requiere corregir o eliminar el archivo de configuración inválido.
+### OpenClaw → Telegram
+⚠️ No coincide: nodo2-nginx · nginx — Hermes no realizó ninguna acción de recuperación tras el error de configuración (id: abc225f4: *unknown directive*). El servicio está activo actualmente, pero debido a una intervención posterior no registrada o externa. Escalar a Admin.

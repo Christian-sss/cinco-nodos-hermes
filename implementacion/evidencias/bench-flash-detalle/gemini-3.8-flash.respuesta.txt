@@ -1,0 +1,5 @@
+🟢 nodo2-nginx · nginx
+Causa probable: Alerta sintética o de benchmark ("Bench_gemini_3_8_flash"). El servicio se encuentra activo, los registros no muestran errores, la configuración de Nginx es válida y el uso de disco está al 24%.
+Acción: ninguna
+Resultado: Servicio NGINX en ejecución normal (active/running) y configuración validada correctamente.
+Escalamiento: no requiere

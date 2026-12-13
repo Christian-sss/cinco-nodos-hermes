@@ -1,0 +1,4 @@
+falla=1797043934.474890961 # 03:52:14.476
+/dev/sda1        20G   18G  1.4G  93% /
+restauracion_manual=1797044101.014552039 # 03:55:01.015 (tras escalamiento de Hermes)
+/dev/sda1        20G  3.1G   16G  17% /

@@ -1,0 +1,10 @@
+### Auditoría (ops-mcp)
+{"ts":"2026-12-12T05:09:10.793309+00:00","id":"74a9871f","agente":"hermes","herramienta":"consultas_activas_bd","resultado":"ok","detalle":"+------+------+------+-----+------------+----------------------------------------------------------+\n| ID   | "}
+{"ts":"2026-12-12T05:09:10.964557+00:00","id":"502171a4","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"● mariadb.service - MariaDB 11.8.9 database server\n     Loaded: loaded (/usr/lib/systemd/system/mariadb.servic"}
+{"ts":"2026-12-12T05:20:59.124814+00:00","id":"fc3aea6f","agente":"hermes","herramienta":"terminar_consulta","resultado":"ok","detalle":"pid=2186 aprobado_por=******0097 | Aprobado por el DBA Antony | consulta 2186 cancelada"}
+{"ts":"2026-12-12T05:20:59.344691+00:00","id":"1e17bc98","agente":"hermes","herramienta":"consultas_activas_bd","resultado":"ok","detalle":""}
+{"ts":"2026-12-12T05:21:28.826716+00:00","id":"bec765c4","agente":"openclaw","herramienta":"estado_servicio","resultado":"ok","detalle":"● mariadb.service - MariaDB 11.8.9 database server\n     Loaded: loaded (/usr/lib/systemd/system/mariadb.servic"}
+### Hermes → Telegram
+Consulta 2186 cancelada en `nodo3-mariadb`. Verificado: no quedan consultas bloqueantes activas.
+### OpenClaw → Telegram
+✅ Verificado: nodo3-mariadb · mariadb — Hermes ejecutó `terminar_consulta` (id: fc3aea6f) con resultado ok; estado actual: active (running).

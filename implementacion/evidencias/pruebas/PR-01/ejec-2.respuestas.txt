@@ -1,0 +1,23 @@
+### Auditoría (ops-mcp)
+{"ts":"2026-12-12T01:24:06.082984+00:00","id":"ee11c5a4","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"○ apache2.service - The Apache HTTP Server\n     Loaded: loaded (/usr/lib/systemd/system/ap"}
+{"ts":"2026-12-12T01:24:06.246288+00:00","id":"c4ff9048","agente":"hermes","herramienta":"leer_registros","resultado":"ok","detalle":"2026-12-11T23:19:25+01:00 nodo1-apache systemd[1]: Starting apache2.service - The Apache H"}
+{"ts":"2026-12-12T01:24:06.396374+00:00","id":"8efa8aaa","agente":"hermes","herramienta":"espacio_disco","resultado":"ok","detalle":"Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       9.8G  2.2G  7.2G  24% /"}
+{"ts":"2026-12-12T01:24:06.612584+00:00","id":"95cc3e2b","agente":"hermes","herramienta":"validar_configuracion","resultado":"ok","detalle":"AH00558: apache2: Could not reliably determine the server's fully qualified domain name, u"}
+{"ts":"2026-12-12T01:24:07.841265+00:00","id":"ce0cc50b","agente":"hermes","herramienta":"reiniciar_servicio","resultado":"ok","detalle":"Servicio caido, configuracion valida | active"}
+{"ts":"2026-12-12T01:24:08.718422+00:00","id":"3853173f","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"● apache2.service - The Apache HTTP Server\n     Loaded: loaded (/usr/lib/systemd/system/ap"}
+{"ts":"2026-12-12T01:25:25.314669+00:00","id":"43fd570c","agente":"openclaw","herramienta":"estado_servicio","resultado":"ok","detalle":"● apache2.service - The Apache HTTP Server\n     Loaded: loaded (/usr/lib/systemd/system/ap"}
+### Hermes → Telegram
+🟢 nodo1-apache · apache2
+Causa probable: Detención inesperada del servicio apache2 (inactivo sin errores de configuración ni falta de disco).
+Acción: Reinicio del servicio apache2.
+Resultado: Servicio restablecido y operativo (activo).
+Escalamiento: no requiere
+--
+🟢 nodo1-apache · apache2
+Causa probable: Interrupción temporal de la conectividad o recuperación automática del servicio web.
+Acción: ninguna
+Resultado: Alerta resuelta automáticamente por Alertmanager.
+Escalamiento: no requiere
+--
+### OpenClaw → Telegram
+✅ Verificado: nodo1-apache · apache2 — Hermes detectó la caída, validó la configuración y reinició el servicio (id: ce0cc50b); estado actual: active (running).

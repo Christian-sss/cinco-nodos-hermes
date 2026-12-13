@@ -1,0 +1,18 @@
+[Unit]
+Description=OpenClaw gateway (supervisor de verificación; Telegram + hooks en 127.0.0.1:18789)
+After=network-online.target hermes-gateway.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=openclaw
+Group=openclaw
+WorkingDirectory=/home/openclaw
+Environment=HOME=/home/openclaw
+EnvironmentFile=/home/openclaw/.openclaw/secretos.env
+ExecStart=/home/openclaw/.openclaw/bin/openclaw gateway run
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

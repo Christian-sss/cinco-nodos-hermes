@@ -1,0 +1,8 @@
+### Estado final tras las tandas 2 y 3 (2026-12-11 22:02:59)
+targets UP: 14/14
+alertas activas: 0
+active active
+nodo2: nginx active; conf rota presente: 0
+nodo3: mariadb active; regla aislamiento: no
+nodo4: archivo relleno: 0; disco  17%
+nodo5: web-demo running

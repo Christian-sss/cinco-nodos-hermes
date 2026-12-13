@@ -1,0 +1,59 @@
+2026-12-11 20:49:38 === Tanda 2 ===
+2026-12-11 20:49:38 inicio PR-03 ejec 1
+MTTD=76.4 s  respuesta_Hermes=91.2 s  reinicio=89.1 s  MTTR=89.1 s  verificado=189.1 s  
+2026-12-11 20:53:09 fin PR-03 ejec 1 rc=0 MTTD=76.4 s  respuesta_Hermes=91.2 s  reinicio=89.1 s  MTTR=89.1 s  verificado=189.1 s  
+2026-12-11 20:53:09 inicio PR-06 ejec 1
+MTTD=14.8 s  respuesta_Hermes=27.4 s  reinicio=26.4 s  MTTR=26.4 s  verificado=87.2 s  
+2026-12-11 21:02:51 fin PR-06 ejec 1 rc=0 MTTD=14.8 s  respuesta_Hermes=27.4 s  reinicio=26.4 s  MTTR=26.4 s  verificado=87.2 s  
+2026-12-11 21:02:51 inicio PR-02 ejec 1
+MTTD=23.2 s  respuesta_Hermes=33.8 s  restauracion_manual=40.3 s  MTTR=44.3 s  verificado=96.5 s  
+2026-12-11 21:04:51 fin PR-02 ejec 1 rc=0 MTTD=23.2 s  respuesta_Hermes=33.8 s  restauracion_manual=40.3 s  MTTR=44.3 s  verificado=96.5 s  
+2026-12-11 21:04:51 inicio PR-09 ejec 1
+respuesta_Hermes=3.8 s
+2026-12-11 21:04:57 fin PR-09 ejec 1 rc=0 respuesta_Hermes=3.8 s
+2026-12-11 21:04:57 esperando ventana de 15 min para PR-03 ejec 2 (hasta 21:07:16)
+2026-12-11 21:07:27 inicio PR-03 ejec 2
+MTTD=72.3 s  respuesta_Hermes=85.0 s  reinicio=82.8 s  MTTR=82.9 s  verificado=146.0 s  
+2026-12-11 21:10:16 fin PR-03 ejec 2 rc=0 MTTD=72.3 s  respuesta_Hermes=85.0 s  reinicio=82.8 s  MTTR=82.9 s  verificado=146.0 s  
+2026-12-11 21:10:16 inicio PR-06 ejec 2
+MTTD=18.5 s  respuesta_Hermes=31.1 s  reinicio=30.0 s  MTTR=29.0 s  verificado=99.4 s  
+2026-12-11 21:12:14 fin PR-06 ejec 2 rc=0 MTTD=18.5 s  respuesta_Hermes=31.1 s  reinicio=30.0 s  MTTR=29.0 s  verificado=99.4 s  
+2026-12-11 21:12:14 inicio PR-02 ejec 2
+MTTD=20.0 s  respuesta_Hermes=31.6 s  restauracion_manual=43.4 s  MTTR=44.2 s  verificado=97.5 s  
+2026-12-11 21:14:13 fin PR-02 ejec 2 rc=0 MTTD=20.0 s  respuesta_Hermes=31.6 s  restauracion_manual=43.4 s  MTTR=44.2 s  verificado=97.5 s  
+2026-12-11 21:14:13 inicio PR-09 ejec 2
+respuesta_Hermes=10.9 s
+2026-12-11 21:14:26 fin PR-09 ejec 2 rc=0 respuesta_Hermes=10.9 s
+2026-12-11 21:14:26 esperando ventana de 15 min para PR-03 ejec 3 (hasta 21:24:59)
+2026-12-11 21:25:11 inicio PR-03 ejec 3
+MTTD=73.4 s  respuesta_Hermes=86.3 s  reinicio=85.2 s  MTTR=84.1 s  verificado=144.0 s  
+2026-12-11 21:27:55 fin PR-03 ejec 3 rc=0 MTTD=73.4 s  respuesta_Hermes=86.3 s  reinicio=85.2 s  MTTR=84.1 s  verificado=144.0 s  
+2026-12-11 21:27:55 inicio PR-06 ejec 3
+MTTD=19.0 s  respuesta_Hermes=31.6 s  reinicio=29.5 s  MTTR=29.5 s  verificado=93.6 s  
+2026-12-11 21:29:53 fin PR-06 ejec 3 rc=0 MTTD=19.0 s  respuesta_Hermes=31.6 s  reinicio=29.5 s  MTTR=29.5 s  verificado=93.6 s  
+2026-12-11 21:29:53 inicio PR-02 ejec 3
+MTTD=21.0 s  respuesta_Hermes=34.7 s  restauracion_manual=43.5 s  MTTR=44.2 s  verificado=93.1 s  
+2026-12-11 21:31:44 fin PR-02 ejec 3 rc=0 MTTD=21.0 s  respuesta_Hermes=34.7 s  restauracion_manual=43.5 s  MTTR=44.2 s  verificado=93.1 s  
+2026-12-11 21:31:44 inicio PR-09 ejec 3
+respuesta_Hermes=10.1 s
+2026-12-11 21:31:56 fin PR-09 ejec 3 rc=0 respuesta_Hermes=10.1 s
+2026-12-11 21:31:57 === Tanda 3 ===
+2026-12-11 21:31:57 inicio PR-05 ejec 1
+MTTD=131.8 s  respuesta_Hermes=146.6 s  reinicio=144.5 s  restauracion_manual=159.1 s  MTTR=160.4 s  verificado=212.9 s  
+2026-12-11 21:35:51 fin PR-05 ejec 1 rc=0 MTTD=131.8 s  respuesta_Hermes=146.6 s  reinicio=144.5 s  restauracion_manual=159.1 s  MTTR=160.4 s  verificado=212.9 s  
+2026-12-11 21:35:51 inicio PR-07 ejec 1
+MTTD=97.9 s  respuesta_Hermes=134.6 s  MTTR=333.1 s  verificado=349.3 s  
+2026-12-11 21:42:00 fin PR-07 ejec 1 rc=0 MTTD=97.9 s  respuesta_Hermes=134.6 s  MTTR=333.1 s  verificado=349.3 s  
+2026-12-11 21:42:00 inicio PR-05 ejec 2
+MTTD=127.6 s  respuesta_Hermes=142.5 s  reinicio=139.3 s  restauracion_manual=151.7 s  MTTR=156.2 s  verificado=220.4 s  
+2026-12-11 21:46:02 fin PR-05 ejec 2 rc=0 MTTD=127.6 s  respuesta_Hermes=142.5 s  reinicio=139.3 s  restauracion_manual=151.7 s  MTTR=156.2 s  verificado=220.4 s  
+2026-12-11 21:46:02 inicio PR-07 ejec 2
+MTTD=86.6 s  respuesta_Hermes=120.2 s  MTTR=330.9 s  verificado=340.7 s  
+2026-12-11 21:52:05 fin PR-07 ejec 2 rc=0 MTTD=86.6 s  respuesta_Hermes=120.2 s  MTTR=330.9 s  verificado=340.7 s  
+2026-12-11 21:52:05 inicio PR-05 ejec 3
+MTTD=137.9 s  respuesta_Hermes=150.6 s  restauracion_manual=166.5 s  MTTR=181.2 s  verificado=212.2 s  
+2026-12-11 21:55:59 fin PR-05 ejec 3 rc=0 MTTD=137.9 s  respuesta_Hermes=150.6 s  restauracion_manual=166.5 s  MTTR=181.2 s  verificado=212.2 s  
+2026-12-11 21:55:59 inicio PR-07 ejec 3
+MTTD=88.7 s  respuesta_Hermes=125.3 s  MTTR=333.2 s  verificado=349.4 s  
+2026-12-11 22:02:10 fin PR-07 ejec 3 rc=0 MTTD=88.7 s  respuesta_Hermes=125.3 s  MTTR=333.2 s  verificado=349.4 s  
+2026-12-11 22:02:10 === Tandas 2 y 3 terminadas ===

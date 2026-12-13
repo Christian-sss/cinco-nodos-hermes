@@ -1,0 +1,3 @@
+#!/bin/sh
+cd /opt/ops-mcp || exit 1
+exec sudo -n -u opsbot /usr/bin/env OPS_AGENTE=hermes /opt/ops-mcp/venv/bin/python /opt/ops-mcp/ops_mcp.py

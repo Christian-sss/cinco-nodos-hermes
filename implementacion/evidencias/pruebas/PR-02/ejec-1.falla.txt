@@ -1,0 +1,6 @@
+falla=1797040980.880622597 # 03:03:00.881
+nginx: configuration file /etc/nginx/nginx.conf test failed
+inactive
+restauracion_manual=1797041021.149320000 # 21:03:41.3N (tras escalamiento de Hermes)
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+active

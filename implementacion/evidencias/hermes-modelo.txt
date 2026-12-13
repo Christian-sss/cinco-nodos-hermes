@@ -1,0 +1,8 @@
+✓ Set model.provider = gemini in /home/hermes/.hermes/config.yaml
+  Cleared model.base_url (https://openrouter.ai/api/v1) — that route belonged to auto, not gemini. gemini's endpoint resolves automatically; set model.base_url again if you meant a custom endpoint.
+✓ Set model.default = gemini-3.8-flash in /home/hermes/.hermes/config.yaml
+Config key not set: model.base_url
+default: gemini-3.8-flash
+provider: gemini
+### prueba
+hola, soy Hermes

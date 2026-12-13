@@ -1,0 +1,153 @@
+Traceback (most recent call last):
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3652, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2416, in _with_stream_emitters
+    response = run()
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3653, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3630, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3007, in _call_chat_completions
+    for chunk in _iter_provider_stream_chunks(stream, response=lambda: self._attempt_stream_response):
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 282, in _iter_provider_stream_chunks
+    yield from stream
+  File "/home/hermes/.hermes/hermes-agent/agent/relay_llm.py", line 488, in __next__
+    chunk = next(self._stream, self)  # self: exhausted sentinel
+  File "/home/hermes/.hermes/runtime/provider-plugins/owned-3k4niro6/_hermes_user_provider_0de3bcdb45_google_bc99db74476c/google/client.py", line 126, in _interactions_stream
+    raise self._http_error(response, read_streaming_error_body(response))
+_hermes_user_provider_0de3bcdb45_google_bc99db74476c.native_adapter.GeminiAPIError: Gemini HTTP 503 (service_unavailable): gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.
+Traceback (most recent call last):
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3652, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2416, in _with_stream_emitters
+    response = run()
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3653, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3630, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3007, in _call_chat_completions
+    for chunk in _iter_provider_stream_chunks(stream, response=lambda: self._attempt_stream_response):
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 282, in _iter_provider_stream_chunks
+    yield from stream
+  File "/home/hermes/.hermes/hermes-agent/agent/relay_llm.py", line 488, in __next__
+    chunk = next(self._stream, self)  # self: exhausted sentinel
+  File "/home/hermes/.hermes/runtime/provider-plugins/owned-vxn9cudi/_hermes_user_provider_0de3bcdb45_google_bc99db74476c/google/client.py", line 128, in _interactions_stream
+    chunks = wire.translate_stream_event(event, model, state)
+  File "/home/hermes/.hermes/runtime/provider-plugins/owned-vxn9cudi/_hermes_user_provider_0de3bcdb45_google_bc99db74476c/google/interactions.py", line 568, in translate_stream_event
+    return handler(event, model, state) if handler else []
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/runtime/provider-plugins/owned-vxn9cudi/_hermes_user_provider_0de3bcdb45_google_bc99db74476c/google/interactions.py", line 547, in _on_completed
+    raise interaction_error(interaction.get("errors"))
+_hermes_user_provider_0de3bcdb45_google_bc99db74476c.native_adapter.GeminiAPIError: Gemini interaction error (malformed_tool_call): Model generated invalid JSON syntax and the output could not be parsed. Please retry the request. If the issue persists, include this error message in the retry prompt to instruct the model to produce valid JSON.
+2026-12-12 00:49:17,056 INFO aiohttp.access: 127.0.0.1 [12/Dec/2026:00:49:17 +0100] "GET /health HTTP/1.1" 200 198 "-" "curl/8.14.1"
+2026-12-12 00:49:17,105 INFO gateway.platforms.webhook: [webhook] POST event=unknown route=alertas prompt_len=1416 delivery=62b4d8ee02104f4fa4b6a8b974753b46
+2026-12-12 00:49:17,105 ERROR gateway.platforms.webhook: [webhook] Delivery 62b4d8ee02104f4fa4b6a8b974753b46 on route alertas refused (profile_mismatch)
+2026-12-12 00:49:17,108 INFO aiohttp.access: 127.0.0.1 [12/Dec/2026:00:49:17 +0100] "POST /webhooks/alertas HTTP/1.1" 503 231 "-" "curl/8.14.1"
+2026-12-12 00:49:17,126 INFO tools.deferral: tool_search activated (tier 1): 17 core/visible tools kept, 14 deferred (~5347 tokens), listing full (budget ~4000 tokens)
+2026-12-12 00:49:17,148 INFO gateway.run: Model context warmed: gemini-3.5-flash -> 1048576 tokens (detected)
+2026-12-12 00:49:17,148 INFO gateway.run: Turn machinery warmed in 0.7s (20 tool schema(s) materialized)
+2026-12-12 00:49:20,123 INFO gateway.platforms.webhook: [webhook] POST event=unknown route=alertas prompt_len=1416 delivery=ae5b30e2f56f4c839bceb22775b67e70
+2026-12-12 00:49:20,123 ERROR gateway.platforms.webhook: [webhook] Delivery ae5b30e2f56f4c839bceb22775b67e70 on route alertas refused (profile_mismatch)
+2026-12-12 00:49:20,125 INFO aiohttp.access: 127.0.0.1 [12/Dec/2026:00:49:20 +0100] "POST /webhooks/alertas HTTP/1.1" 503 231 "-" "curl/8.14.1"
+2026-12-12 00:49:23,141 INFO gateway.platforms.webhook: [webhook] POST event=unknown route=alertas prompt_len=1416 delivery=76521346779a434ea8618600774b12ca
+2026-12-12 00:49:23,142 ERROR gateway.platforms.webhook: [webhook] Delivery 76521346779a434ea8618600774b12ca on route alertas refused (profile_mismatch)
+2026-12-12 00:49:23,144 INFO aiohttp.access: 127.0.0.1 [12/Dec/2026:00:49:23 +0100] "POST /webhooks/alertas HTTP/1.1" 503 231 "-" "curl/8.14.1"
+2026-12-12 00:49:26,159 INFO gateway.platforms.webhook: [webhook] POST event=unknown route=alertas prompt_len=1416 delivery=327aa2f8b7174f31bccce673261a008a
+2026-12-12 00:49:26,159 ERROR gateway.platforms.webhook: [webhook] Delivery 327aa2f8b7174f31bccce673261a008a on route alertas refused (profile_mismatch)
+2026-12-12 00:49:26,161 INFO aiohttp.access: 127.0.0.1 [12/Dec/2026:00:49:26 +0100] "POST /webhooks/alertas HTTP/1.1" 503 231 "-" "curl/8.14.1"
+2026-12-12 00:49:27,144 INFO plugins.platforms.telegram.telegram_network: [Telegram] Using sticky IPv4 Telegram API path 149.154.166.110 (dual-stack hostname tried last — #87015)
+2026-12-12 00:49:27,145 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] Telegram polling confirmed healthy: getUpdates progressing (generation 1)
+2026-12-12 00:49:27,147 WARNING hermes_plugins.platforms__telegram.adapter: [Telegram] Connected to Telegram (polling mode)
+2026-12-12 00:49:27,155 INFO gateway.run: ✓ webhook connected
+2026-12-12 00:49:27,157 INFO gateway.run: ✓ telegram connected
+2026-12-12 00:49:27,191 INFO gateway.run: Gateway running with 2 platform(s)
+2026-12-12 00:49:27,205 INFO gateway.run: Channel directory built: 1 target(s)
+2026-12-12 00:49:27,479 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] set_my_commands OK for scope BotCommandScopeDefault (60 cmds)
+2026-12-12 00:49:27,634 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] set_my_commands OK for scope BotCommandScopeAllPrivateChats (60 cmds)
+2026-12-12 00:49:27,788 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] set_my_commands OK for scope BotCommandScopeAllGroupChats (60 cmds)
+2026-12-12 00:49:27,788 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] Telegram menu: 60 commands registered, 42 hidden (over 60 limit). Use /help <page> for the full list.
+2026-12-12 00:49:28,387 INFO gateway.run: Sent home-channel startup notification to telegram:ID_GRUPO_ENMASCARADO
+2026-12-12 00:49:28,403 INFO gateway.run: Press Ctrl+C to stop
+2026-12-12 00:49:28,406 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/home/hermes/.hermes/kanban/.dispatcher.lock)
+2026-12-12 00:49:28,408 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=7 (set kanban.max_in_progress in config.yaml to override)
+2026-12-12 00:49:28,561 INFO gateway.run: Cron scheduler will tick 1 profile(s): ['default']
+2026-12-12 00:49:28,564 INFO cron.scheduler_provider: In-process cron scheduler started (interval=60s)
+2026-12-12 00:49:28,568 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-12-12 00:49:28,567 INFO cron.scheduler_provider: Multiplex cron scheduler started for 1 profile(s): ['default'] (re-enumerated every cycle)
+2026-12-12 00:49:28,635 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=358848->356824 rss_anon_kib=326076->324052 threads=22 duration_ms=7.2
+2026-12-12 00:49:29,195 INFO gateway.platforms.webhook: [webhook] POST event=unknown route=alertas prompt_len=1416 delivery=00ca2fff80454a7cb0ee1354884a3687
+2026-12-12 00:49:29,378 INFO aiohttp.access: 127.0.0.1 [12/Dec/2026:00:49:29 +0100] "POST /webhooks/alertas HTTP/1.1" 202 279 "-" "curl/8.14.1"
+2026-12-12 00:49:29,854 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/hermes-mobile-app-connector/
+2026-12-12 00:49:29,862 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/hermes-achievements/
+2026-12-12 00:49:29,956 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/kanban/
+2026-12-12 00:49:29,986 INFO gateway.run: inbound message: platform=webhook user=h:fa06d16c5c chat=h:0b4a9d2521 msg_len=1416 reply_to_id=None
+2026-12-12 00:49:30,103 INFO run_agent: gemini client created from provider profile (agent_init, shared=True) thread=hermes-gateway_1:139676224558784 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3.5-flash
+2026-12-12 00:49:30,121 INFO tools.deferral: tool_search activated (tier 1): 0 core/visible tools kept, 8 deferred (~702 tokens), listing full (budget ~4000 tokens)
+2026-12-12 00:49:30,225 INFO [20261212_004929_1fce8bd3] agent.turn_context: conversation turn: session=20261212_004929_1fce8bd3 model=gemini-3.5-flash provider=gemini platform=webhook history=0 msg='Eres el OPERADOR de guardia de una plataforma de 5 nodos Linux. Llegó esta alert...'
+2026-12-12 00:49:30,273 INFO agent.auxiliary_client: Auxiliary auto-detect: using main provider gemini (gemini-3.5-flash)
+2026-12-12 00:49:30,275 INFO agent.auxiliary_client: Auxiliary title_generation: using gemini (gemini-3.5-flash) at https://generativelanguage.googleapis.com/v1beta
+2026-12-12 00:49:30,316 INFO run_agent: gemini client created from provider profile (chat_completion_stream_request, shared=False) thread=Thread-15 (<lambda>):139675995965120 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3.5-flash
+2026-12-12 00:49:30,922 INFO agent.auxiliary_rate_limit_backoff: Auxiliary title_generation: provider asked for a 29s cooldown; not waiting it out
+2026-12-12 00:49:30,931 INFO agent.credential_pool: credential pool: marking GEMINI_API_KEY exhausted (status=429), rotating
+2026-12-12 00:49:30,932 INFO agent.credential_pool: credential pool gemini: no available entries (all exhausted or empty)
+2026-12-12 00:49:30,932 INFO agent.auxiliary_client: Auxiliary title_generation: rate limit on auto (Gemini HTTP 429 (too_many_requests): Rate limit exceeded for model gemini-3.6-flash (limit: 5 requests per minute on Free Tier). Please retry in 29s or upgrade your tier at https://ai.dev/rate-limit.  Your Google API key is on the free tier (a few hundred requests/day for Gemini Flash models). Hermes typically makes 3-10 API calls per user turn, so the free tier is exhausted in a handful of messages and cannot sustain an agent session. Enable billing on your Google Cloud project and regenerate the key in a billing-enabled project: https://aistudio.google.com/apikey), trying fallback
+2026-12-12 00:49:30,937 WARNING agent.auxiliary_client: Auxiliary title_generation: main provider gemini is unavailable and no fallback_chain / fallback_providers is configured — refusing to guess another logged-in provider. Re-authenticate (`hermes model`) or declare a fallback.
+2026-12-12 00:49:30,939 WARNING agent.auxiliary_client: Auxiliary title_generation: rate limit on auto and all fallbacks exhausted (fallback_chain + main agent model). Raising the primary error.
+2026-12-12 00:49:30,939 WARNING agent.title_generator: Title generation failed: Gemini HTTP 429 (too_many_requests): Rate limit exceeded for model gemini-3.6-flash (limit: 5 requests per minute on Free Tier). Please retry in 29s or upgrade your tier at https://ai.dev/rate-limit.  Your Google API key is on the free tier (a few hundred requests/day for Gemini Flash models). Hermes typically makes 3-10 API calls per user turn, so the free tier is exhausted in a handful of messages and cannot sustain an agent session. Enable billing on your Google Cloud project and regenerate the key in a billing-enabled project: https://aistudio.google.com/apikey
+2026-12-12 00:49:33,408 INFO gateway.run: kanban dispatcher: embedded in gateway (interval=60.0s)
+2026-12-12 00:49:34,397 INFO [20261212_004929_1fce8bd3] agent.conversation_loop: API call #1: model=gemini-3.5-flash provider=gemini in=2616 out=773 total=3389 latency=4.1s id=chatcmpl-a508e70aef55
+2026-12-12 00:49:34,399 INFO [20261212_004929_1fce8bd3] agent.prompt_cache_lifecycle.warmer: prompt cache warming stopped: cache window not guaranteed warm (refreshes=0, spent=$0.0000)
+2026-12-12 00:49:34,442 INFO [20261212_004929_1fce8bd3] agent.tool_executor: tool tool_describe completed (0.01s, 1203 chars)
+2026-12-12 00:49:34,571 ERROR agent.chat_completion_helpers: Streaming failed before delivery: Gemini HTTP 429 (too_many_requests): Rate limit exceeded for model gemini-3.6-flash (limit: 5 requests per minute on Free Tier). Please retry in 25s or upgrade your tier at https://ai.dev/rate-limit.  Your Google API key is on the free tier (a few hundred requests/day for Gemini Flash models). Hermes typically makes 3-10 API calls per user turn, so the free tier is exhausted in a handful of messages and cannot sustain an agent session. Enable billing on your Google Cloud project and regenerate the key in a billing-enabled project: https://aistudio.google.com/apikey
+Traceback (most recent call last):
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3652, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2416, in _with_stream_emitters
+    response = run()
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3653, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3630, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3007, in _call_chat_completions
+    for chunk in _iter_provider_stream_chunks(stream, response=lambda: self._attempt_stream_response):
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 282, in _iter_provider_stream_chunks
+    yield from stream
+  File "/home/hermes/.hermes/hermes-agent/agent/relay_llm.py", line 488, in __next__
+    chunk = next(self._stream, self)  # self: exhausted sentinel
+  File "/home/hermes/.hermes/runtime/provider-plugins/owned-sa8mbf3q/_hermes_user_provider_0de3bcdb45_google_bc99db74476c/google/client.py", line 126, in _interactions_stream
+    raise self._http_error(response, read_streaming_error_body(response))
+_hermes_user_provider_0de3bcdb45_google_bc99db74476c.native_adapter.GeminiAPIError: Gemini HTTP 429 (too_many_requests): Rate limit exceeded for model gemini-3.6-flash (limit: 5 requests per minute on Free Tier). Please retry in 25s or upgrade your tier at https://ai.dev/rate-limit.
+Your Google API key is on the free tier (a few hundred requests/day for Gemini Flash models). Hermes typically makes 3-10 API calls per user turn, so the free tier is exhausted in a handful of messages and cannot sustain an agent session. Enable billing on your Google Cloud project and regenerate the key in a billing-enabled project: https://aistudio.google.com/apikey
+2026-12-12 00:49:34,593 INFO run_agent: OpenAI client closed (stream_error_cleanup, shared=False, tcp_force_closed=0) thread=Thread-16 (<lambda>):139675941422784 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3.5-flash
+2026-12-12 00:49:34,609 WARNING [20261212_004929_1fce8bd3] agent.conversation_loop: API call failed (attempt 1/3) error_type=GeminiAPIError thread=hermes-gateway_1:139676224558784 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3.5-flash summary=Gemini HTTP 429 (too_many_requests): Rate limit exceeded for model gemini-3.6-flash (limit: 5 requests per minute on Free Tier). Please retry in 25s or upgrade your tier at https://ai.dev/rate-limit.  Your Google API key is on the free tier (a few hundred requests/day for Gemini Flash models). Hermes typically makes 3-10 API calls per user turn, so the free tier is exhausted in a handful of messages and cannot sustain an agent session. Enable billing on your Google Cloud project and regenerate the key in a billing-enabled project: https://aistudio.google.com/apikey
+2026-12-12 00:49:34,619 WARNING [20261212_004929_1fce8bd3] agent.conversation_loop: Retrying API call in 25.0s (attempt 1/3) thread=hermes-gateway_1:139676224558784 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3.5-flash policy=default error=Gemini HTTP 429 (too_many_requests): Rate limit exceeded for model gemini-3.6-flash (limit: 5 requests per minute on Free Tier). Please retry in 25s or upgrade your tier at https://ai.dev/rate-limit.  Your Google API key is on the free tier (a few hundred requests/day for Gemini Flash models). Hermes typically makes 3-10 API calls per user turn, so the free tier is exhausted in a handful of messages and cannot sustain an agent session. Enable billing on your Google Cloud project and regenerate the key in a billing-enabled project: https://aistudio.google.com/apikey
+2026-12-12 00:49:59,647 INFO run_agent: gemini client created from provider profile (chat_completion_stream_request, shared=False) thread=Thread-17 (<lambda>):139675933030080 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3.5-flash
+2026-12-12 00:50:01,335 INFO [20261212_004929_1fce8bd3] agent.conversation_loop: API call #2: model=gemini-3.5-flash provider=gemini in=3711 out=168 total=3879 latency=26.9s id=chatcmpl-7fe9cf4196ce
+2026-12-12 00:50:01,350 INFO [20261212_004929_1fce8bd3] tools.registry: check_fn has_paired_device returned False; dependent tools will be unavailable this turn
+2026-12-12 00:50:01,350 INFO [20261212_004929_1fce8bd3] tools.registry: check_fn can_update_reminders returned False; dependent tools will be unavailable this turn
+2026-12-12 00:50:01,740 INFO [20261212_004929_1fce8bd3] agent.tool_executor: tool mcp__ops__estado_servicio completed (0.35s, 915 chars)
+2026-12-12 00:50:01,908 INFO [20261212_004929_1fce8bd3] agent.tool_executor: tool mcp__ops__leer_registros completed (0.16s, 953 chars)
+2026-12-12 00:50:02,073 INFO [20261212_004929_1fce8bd3] agent.tool_executor: tool mcp__ops__espacio_disco completed (0.15s, 145 chars)
+2026-12-12 00:50:02,257 INFO [20261212_004929_1fce8bd3] agent.tool_executor: tool mcp__ops__validar_configuracion completed (0.18s, 188 chars)
+2026-12-12 00:50:06,842 INFO [20261212_004929_1fce8bd3] agent.conversation_loop: API call #3: model=gemini-3.5-flash provider=gemini in=5143 out=872 total=6015 latency=4.6s id=chatcmpl-a84d70ec489e
+2026-12-12 00:50:06,861 INFO [20261212_004929_1fce8bd3] agent.conversation_loop: Turn ended: reason=text_response(finish_reason=stop) model=gemini-3.5-flash api_calls=3/9223372036854775807 budget=3/9223372036854775807 tool_turns=2 last_msg_role=assistant response_len=397 session=20261212_004929_1fce8bd3
+2026-12-12 00:50:06,894 INFO gateway.run: response ready: platform=webhook chat=webhook:v2:WyJkZWZhdWx0IiwiYWxlcnRhcyIsIjAwY2EyZmZmODA0NTRhN2NiMGVlMTM1NDg4NGEzNjg3Il0 session=agent:main:webhook:webhook:webhook:v2:WyJkZWZhdWx0IiwiYWxlcnRhcyIsIjAwY2EyZmZmODA0NTRhN2NiMGVlMTM1NDg4NGEzNjg3Il0:webhook:alertas time=36.9s api_calls=3 response=397 chars
+2026-12-12 00:50:06,974 INFO gateway.platforms.base: [Webhook] Sending response (397 chars) to webhook:v2:WyJkZWZhdWx0IiwiYWxlcnRhcyIsIjAwY2EyZmZmODA0NTRhN2NiMGVlMTM1NDg4NGEzNjg3Il0

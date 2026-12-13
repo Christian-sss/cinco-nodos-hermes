@@ -1,0 +1,48 @@
+# Reglas de alerta. Cada alerta lleva nodo, servicio y severidad para que Hermes sepa qué revisar.
+groups:
+  - name: servicios
+    rules:
+      - alert: ServicioWebCaido
+        expr: probe_success{job="blackbox_http"} == 0
+        for: 10s
+        labels: {severidad: media}
+        annotations:
+          resumen: "{{ $labels.servicio }} no responde en {{ $labels.nodo }}"
+          descripcion: "La sonda HTTP a {{ $labels.instance }} falla desde hace más de 10 segundos."
+      - alert: MariaDBCaida
+        expr: mysql_up == 0
+        for: 1m
+        labels: {severidad: alta}
+        annotations:
+          resumen: "MariaDB no responde en {{ $labels.nodo }}"
+          descripcion: "mysqld_exporter no puede conectarse a MariaDB."
+      - alert: PostgresCaido
+        expr: pg_up == 0
+        for: 1m
+        labels: {severidad: alta}
+        annotations:
+          resumen: "PostgreSQL no responde en {{ $labels.nodo }}"
+          descripcion: "postgres_exporter no puede conectarse a PostgreSQL."
+      - alert: ConsultaBloqueadaMariaDB
+        expr: mysql_global_status_innodb_row_lock_current_waits > 0
+        for: 2m
+        labels: {severidad: media, servicio: mariadb}
+        annotations:
+          resumen: "Hay consultas esperando un bloqueo en {{ $labels.nodo }}"
+          descripcion: "Una transacción mantiene bloqueada una tabla desde hace más de 2 minutos."
+  - name: nodos
+    rules:
+      - alert: NodoSinRespuesta
+        expr: up{job="node"} == 0
+        for: 1m
+        labels: {severidad: alta, servicio: sistema}
+        annotations:
+          resumen: "{{ $labels.nodo }} no responde"
+          descripcion: "node_exporter no responde desde hace 1 minuto: el nodo puede estar caído o aislado."
+      - alert: DiscoCasiLleno
+        expr: (node_filesystem_avail_bytes{mountpoint="/",fstype!="tmpfs"} / node_filesystem_size_bytes{mountpoint="/",fstype!="tmpfs"}) * 100 < 10
+        for: 2m
+        labels: {severidad: alta, servicio: disco}
+        annotations:
+          resumen: "Disco casi lleno en {{ $labels.nodo }}"
+          descripcion: "Queda menos del 10 % de espacio libre en /."

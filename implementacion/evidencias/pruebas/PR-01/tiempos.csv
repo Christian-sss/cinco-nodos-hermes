@@ -1,0 +1,4 @@
+prueba,ejecucion,falla,firing,reinicio_id,recuperado,verificado,MTTD_s,MTTR_s,t_verificado_s,criterio_MTTD<120s,criterio_MTTR<300s,verificado_openclaw
+PR-01,1,02:07:03.523,02:07:19.167,f6c88578,02:07:28.557,02:08:29.627,15.6,25.0,86.1,cumple,cumple,si
+PR-01,2,02:23:41.928,02:23:58.636,ce0cc50b,02:24:08.079,02:25:39.602,16.7,26.2,117.7,cumple,cumple,si
+PR-01,3,02:40:30.763,02:40:43.731,c26e7cc0,02:40:54.210,02:42:03.770,13.0,23.4,93.0,cumple,cumple,si

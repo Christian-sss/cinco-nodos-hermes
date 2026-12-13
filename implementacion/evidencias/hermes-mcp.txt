@@ -1,0 +1,32 @@
+### add
+
+  Connecting to 'ops'...
+  ✗ Failed to connect: Connection closed
+  Check the server is running and the URL/command in its config, then run: hermes mcp test ops
+  Save config anyway (you can test later)? [y/N]: 
+### list
+
+  No MCP servers configured.
+
+  Add one with:
+    hermes mcp add <name> --url <endpoint>
+    hermes mcp add <name> --command <cmd> --args <args...>
+
+### config ops
+null
+### test
+  ✗ Server 'ops' not found in config.
+ok
+
+  MCP Servers:
+
+  Name             Transport                      Tools        Status    
+  ──────────────── ────────────────────────────── ──────────── ──────────
+  ops              /usr/local/bin/ops-mcp-he...   8 selected   ✓ enabled
+
+
+  Testing 'ops'...
+  Transport: stdio → /usr/local/bin/ops-mcp-hermes
+  Auth: none
+  ✗ Connection failed (11.0s): Connection closed
+  Check the server is running and the URL/command in its config, then run: hermes mcp test ops

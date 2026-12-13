@@ -1,0 +1,29 @@
+Created symlink '/etc/systemd/system/multi-user.target.wants/openclaw-gateway.service' → '/etc/systemd/system/openclaw-gateway.service'.
+active
+LISTEN 0      511        127.0.0.1:18789      0.0.0.0:*   
+LISTEN 0      511            [::1]:18789         [::]:*   
+2026-12-12T01:09:44.133+01:00 [gateway] startup phase: sessions.projection starting total=12791.5ms
+2026-12-12T01:09:44.133+01:00 [gateway] startup phase: sessions.projection-import starting total=12791.9ms
+2026-12-12T01:09:44.143+01:00 [gateway] startup phase: runtime.early starting total=12801.7ms
+2026-12-12T01:09:44.159+01:00 [gateway] startup phase: runtime.early.discovery starting total=12817.5ms
+2026-12-12T01:09:44.161+01:00 [gateway] startup phase: sessions.projection-import 27.9ms total=12819.8ms rssMb=845.1 heapUsedMb=220.4 workers=9 workerHeapSamples=7/9 workerHeapMb=233.3 workerHeapSourc
+2026-12-12T01:09:44.172+01:00 [gateway] startup phase: runtime.early.discovery 13.2ms total=12830.7ms rssMb=845.1 heapUsedMb=222.5 workers=9 workerHeapSamples=7/9 workerHeapMb=233.3 workerHeapSource=c
+2026-12-12T01:09:44.172+01:00 [gateway] startup phase: runtime.early.lazy-runtime-imports starting total=12831.2ms
+2026-12-12T01:09:44.175+01:00 [gateway] startup phase: runtime.early.lazy-runtime-imports 2.2ms total=12833.4ms rssMb=845.1 heapUsedMb=224.4 workers=9 workerHeapSamples=7/9 workerHeapMb=233.3 workerHe
+2026-12-12T01:09:44.176+01:00 [gateway] startup phase: runtime.early.skills-listener starting total=12834.8ms
+2026-12-12T01:09:44.185+01:00 [gateway] startup phase: runtime.early.skills-listener 8.6ms total=12843.4ms rssMb=845.1 heapUsedMb=227.5 workers=9 workerHeapSamples=7/9 workerHeapMb=233.3 workerHeapSou
+2026-12-12T01:09:44.185+01:00 [gateway] startup phase: runtime.early 42.3ms total=12844.0ms rssMb=845.1 heapUsedMb=227.6 workers=9 workerHeapSamples=7/9 workerHeapMb=233.3 workerHeapSource=cached
+2026-12-12T01:09:44.432+01:00 [gateway] startup phase: sessions.projection 299.3ms total=13090.9ms rssMb=866.5 heapUsedMb=193.3 workers=9 workerHeapSamples=7/9 workerHeapMb=233.3 workerHeapSource=cach
+2026-12-12T01:09:44.433+01:00 [gateway] startup phase: gateway.owner-profile starting total=13091.9ms
+2026-12-12T01:09:44.507+01:00 [gateway] startup phase: gateway.owner-profile 74.0ms total=13165.9ms rssMb=869.3 heapUsedMb=197.3 workers=9 workerHeapSamples=7/9 workerHeapMb=233.3 workerHeapSource=cac
+2026-12-12T01:09:44.508+01:00 [gateway] startup phase: sessions.materialize starting total=13166.4ms
+2026-12-12T01:09:44.508+01:00 [gateway] startup phase: sessions.materialize 0.8ms total=13167.2ms rssMb=869.3 heapUsedMb=197.4 workers=9 workerHeapSamples=7/9 workerHeapMb=233.3 workerHeapSource=cache
+2026-12-12T01:09:44.509+01:00 [gateway] startup phase: gateway.lifetime-sidecars starting total=13167.8ms
+2026-12-12T01:09:44.531+01:00 [gateway] startup phase: gateway.lifetime-sidecars 22.1ms total=13189.9ms rssMb=869.3 heapUsedMb=207.0 workers=9 workerHeapSamples=7/9 workerHeapMb=233.3 workerHeapSource
+2026-12-12T01:09:44.532+01:00 [gateway] startup phase: gateway.active-work-import starting total=13191.0ms
+2026-12-12T01:09:44.544+01:00 [gateway] startup phase: gateway.active-work-import 11.4ms total=13202.4ms rssMb=869.3 heapUsedMb=216.1 workers=9 workerHeapSamples=7/9 workerHeapMb=233.3 workerHeapSourc
+2026-12-12T01:09:44.545+01:00 [gateway] startup phase: runtime.post-attach starting total=13204.1ms
+2026-12-12T01:09:44.558+01:00 [gateway] startup phase: post-attach.system-ca starting total=13216.3ms
+2026-12-12T01:09:44.558+01:00 [gateway] startup phase: post-attach.system-ca 0.6ms total=13216.9ms rssMb=869.3 heapUsedMb=223.9 workers=9 workerHeapSamples=7/9 workerHeapMb=233.3 workerHeapSource=cach
+2026-12-12T01:09:44.563+01:00 [gateway] startup phase: plugins.runtime-post-bind starting total=13222.0ms
+2026-12-12T01:09:44.966+01:00 [gateway] startup trace: plugins.gateway-load.plugin.anthropic configValidationMs=0.4 artifactPreparationMs=0.9 loadMs=302.7 modulePreparationMs=171.4 loadFailedCount=0.0

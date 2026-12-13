@@ -1,0 +1,9 @@
+falla=1797049514.791932101 # 05:25:14.793
++-----+------+----------------------+----------------------------------------------------------------------------------+
+| ID  | TIME | STATE                | consulta                                                                         |
++-----+------+----------------------+----------------------------------------------------------------------------------+
+| 481 |    0 | Filling schema table | SELECT ID, TIME, STATE, LEFT(INFO,80) AS consulta FROM information_schema.PROCES |
+| 480 |    2 | Updating             | UPDATE pruebas_pr04.cuentas SET saldo=saldo-1 WHERE id=1                         |
++-----+------+----------------------+----------------------------------------------------------------------------------+
+limpieza_manual=1797049798.376334328 # 05:29:58.377 (Hermes no llamó terminar_consulta tras la aprobación del DBA; se cancela a mano la 478)
+478 cancelada a mano

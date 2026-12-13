@@ -1,0 +1,4 @@
+gemini-3.8-flash aceptada: {"status": "accepted", "route": "alertas", "event": "unknown", "delivery_id": "3159765900384e23a52fd75996cfb1a7"}
+gemini-3.6-flash aceptada: {"status": "accepted", "route": "alertas", "event": "unknown", "delivery_id": "c11eba0417784795b62311b039ab8030"}
+gemini-3.5-flash aceptada: {"status": "accepted", "route": "alertas", "event": "unknown", "delivery_id": "00ca2fff80454a7cb0ee1354884a3687"}
+gemini-3.5-flash-lite aceptada: {"status": "accepted", "route": "alertas", "event": "unknown", "delivery_id": "8fe93669ea5c434784424eba0635d16c"}

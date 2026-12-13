@@ -1,0 +1,3 @@
+falla=1797044168.713963715 # 03:56:08.715
+Sat 2026-12-12 04:01:12 CET 4min 59s - - pr07-revertir.timer
+aislamiento en 3 s; reversión automática programada a los 300 s

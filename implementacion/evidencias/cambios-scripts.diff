@@ -1,0 +1,206 @@
+diff -ru respaldo-2026-12-11-1710/scripts/comun.sh implementacion/scripts/comun.sh
+--- respaldo-2026-12-11-1710/scripts/comun.sh	2026-12-11 17:10:17
++++ implementacion/scripts/comun.sh	2026-12-11 17:15:31
+@@ -21,8 +21,16 @@
+ echo "VPC: interfaz $VPC_IFACE, IP $VPC_IP, administrador $ADMIN_IP"
+ 
+ echo "== 1/7 Actualizando el sistema"
++# grub-pc: apuntar al disco raíz real (la imagen trae un disco que no existe); solo BIOS
++fijar_grub() {
++  if dpkg -s grub-pc >/dev/null 2>&1 && [ ! -d /sys/firmware/efi ]; then
++    local d; d="$(lsblk -no PKNAME "$(findmnt -no SOURCE /)" | head -n1)"
++    [ -n "$d" ] && echo "grub-pc grub-pc/install_devices multiselect /dev/$d" | debconf-set-selections && echo "grub-pc -> /dev/$d"
++  fi
++}
++fijar_grub
+ apt-get update
+-apt-get -y upgrade
++apt-get -y -o Dpkg::Options::=--force-confold -o Dpkg::Options::=--force-confdef upgrade
+ apt-get install -y curl ca-certificates ufw sudo tar openssl
+ 
+ echo "== 2/7 Hostname del sistema: $NOMBRE"
+@@ -74,10 +82,11 @@
+ chown opsbot:opsbot /home/opsbot/.ssh/authorized_keys
+ chmod 600 /home/opsbot/.ssh/authorized_keys
+ 
+-echo "== 6/7 SSH: sin contraseña y sin root"
++echo "== 6/7 SSH: sin contraseña; root solo con clave (el administrador entra saltando por servermain)"
+ cat > /etc/ssh/sshd_config.d/10-endurecido.conf <<'EOT'
+ PasswordAuthentication no
+-PermitRootLogin no
++KbdInteractiveAuthentication no
++PermitRootLogin prohibit-password
+ EOT
+ sshd -t && systemctl reload ssh || echo "AVISO: revisa sshd_config"
+ # Ojo: si aún no tienes otra clave para entrar como usuario normal, usa la consola web de Clouding.
+diff -ru respaldo-2026-12-11-1710/scripts/desplegar-desde-mac.sh implementacion/scripts/desplegar-desde-mac.sh
+--- respaldo-2026-12-11-1710/scripts/desplegar-desde-mac.sh	2026-12-11 17:10:17
++++ implementacion/scripts/desplegar-desde-mac.sh	2026-12-11 17:10:38
+@@ -1,19 +1,17 @@
+ #!/usr/bin/env bash
+-# desplegar-desde-mac.sh — se ejecuta en TU Mac, dentro de ~/nodos/implementacion/scripts
+-# Uso:
+-#   bash desplegar-desde-mac.sh claves        # 1) copia tu clave SSH a los 6 servidores (pide cada contraseña una vez)
+-#   bash desplegar-desde-mac.sh servermain    # 2) instala servermain y guarda la clave de opsbot
+-#   bash desplegar-desde-mac.sh nodos         # 3) instala los 5 nodos
+-#   bash desplegar-desde-mac.sh estado        # 4) comprueba Prometheus y los objetivos
++# desplegar-desde-mac.sh — se ejecuta en la Mac, dentro de ~/nodos/implementacion/scripts
++# Uso: claves | servermain | nodos [nodoN] | estado | ssh nodoN
++# Los nodos se alcanzan SIEMPRE por la VPC (10.20.10.x) saltando por servermain, porque comun.sh
++# cierra el puerto 22 público de los nodos. Las IPs públicas solo se usan en el paso "claves".
+ set -euo pipefail
+ AQUI="$(cd "$(dirname "$0")" && pwd)"; IMPL="$(cd "$AQUI/.." && pwd)"
+ SM=IP_PUBLICA_SERVERMAIN
+ NODOS="nodo1-apache:IP_PUBLICA_NODO1 nodo2-nginx:IP_PUBLICA_NODO2 nodo3-mariadb:IP_PUBLICA_NODO3 nodo4-postgres:IP_PUBLICA_NODO4 nodo5-docker:IP_PUBLICA_NODO5"
+ SSHO="-o StrictHostKeyChecking=accept-new -o ConnectTimeout=10"
+ [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_ed25519
+-
+-subir() { ssh $SSHO root@"$1" 'mkdir -p /root/proyecto'; scp -q -r $SSHO "$IMPL" root@"$1":/root/proyecto/; }
+-
++PRIV="nodo1-apache:10.20.10.11 nodo2-nginx:10.20.10.12 nodo3-mariadb:10.20.10.13 nodo4-postgres:10.20.10.14 nodo5-docker:10.20.10.15"
++SALTO="-J root@$SM"
++subir() { ssh $SSHO ${2:-} root@"$1" 'mkdir -p /root/proyecto'; scp -q -r $SSHO ${2:-} "$IMPL" root@"$1":/root/proyecto/; }
+ case "${1:-}" in
+   claves)
+     for ip in $SM $(for n in $NODOS; do echo "${n#*:}"; done); do
+@@ -27,13 +25,17 @@
+   nodos)
+     [ -s "$IMPL/opsbot.pub" ] || { echo "Primero: servermain"; exit 1; }
+     PUB="$(cat "$IMPL/opsbot.pub")"
+-    for n in $NODOS; do
+-      nombre="${n%%:*}"; ip="${n#*:}"; script="${nombre%%-*}-${nombre#*-}.sh"
+-      echo "=================== $nombre ($ip)"
+-      subir "$ip"
+-      ssh $SSHO root@"$ip" "cd /root/proyecto/implementacion/scripts && OPSBOT_PUBKEY='$PUB' bash comun.sh $nombre && bash $script" 2>&1 | tee "$IMPL/instalacion-$nombre.log"
++    for n in $PRIV; do
++      nombre="${n%%:*}"; ip="${n#*:}"; script="$nombre.sh"
++      [ -n "${2:-}" ] && [ "${nombre%%-*}" != "$2" ] && continue
++      echo "=================== $nombre ($ip vía servermain)"
++      subir "$ip" "$SALTO"
++      ssh $SSHO $SALTO root@"$ip" "cd /root/proyecto/implementacion/scripts && OPSBOT_PUBKEY='$PUB' bash comun.sh $nombre && bash $script" 2>&1 | tee "$IMPL/instalacion-$nombre.log"
+     done ;;
+   estado)
+     ssh $SSHO root@$SM "curl -s 127.0.0.1:9090/api/v1/targets | jq -r '.data.activeTargets[] | \"\(.labels.job)\t\(.labels.nodo // .labels.instance)\t\(.health)\"' | sort" ;;
+-  *) sed -n 2,8p "$0" ;;
++  ssh)
++    for n in $PRIV; do [ "${n%%-*}" = "${2:?Uso: ssh nodoN}" ] && exec ssh $SSHO $SALTO root@"${n#*:}"; done
++    echo "Nodo desconocido: $2" ;;
++  *) sed -n 2,5p "$0" ;;
+ esac
+diff -ru respaldo-2026-12-11-1710/scripts/nodo1-apache.sh implementacion/scripts/nodo1-apache.sh
+--- respaldo-2026-12-11-1710/scripts/nodo1-apache.sh	2026-12-11 17:10:17
++++ implementacion/scripts/nodo1-apache.sh	2026-12-11 17:25:55
+@@ -31,7 +31,7 @@
+ After=network-online.target apache2.service
+ [Service]
+ User=apache_exporter
+-ExecStart=/usr/local/bin/apache_exporter --scrape_uri=http://127.0.0.1/server-status?auto --telemetry.address=${VPC_IP}:9117
++ExecStart=/usr/local/bin/apache_exporter --scrape_uri=http://127.0.0.1/server-status?auto --web.listen-address=${VPC_IP}:9117
+ Restart=on-failure
+ [Install]
+ WantedBy=multi-user.target
+diff -ru respaldo-2026-12-11-1710/scripts/nodo5-docker.sh implementacion/scripts/nodo5-docker.sh
+--- respaldo-2026-12-11-1710/scripts/nodo5-docker.sh	2026-12-11 17:10:17
++++ implementacion/scripts/nodo5-docker.sh	2026-12-11 17:10:24
+@@ -22,7 +22,7 @@
+ docker run -d --name cadvisor --restart unless-stopped \
+   -p "${VPC_IP}:8080:8080" \
+   -v /:/rootfs:ro -v /var/run:/var/run:ro -v /sys:/sys:ro -v /var/lib/docker/:/var/lib/docker:ro \
+-  ghcr.io/google/cadvisor:v0.49.1
++  ghcr.io/google/cadvisor:v0.53.0
+ 
+ echo "== 4/4 Firewall y sudoers"
+ ufw allow 8088/tcp comment 'web-demo publico'
+diff -ru respaldo-2026-12-11-1710/scripts/servermain.sh implementacion/scripts/servermain.sh
+--- respaldo-2026-12-11-1710/scripts/servermain.sh	2026-12-11 17:10:17
++++ implementacion/scripts/servermain.sh	2026-12-11 17:17:13
+@@ -15,7 +15,15 @@
+ [ -n "$VPC_IFACE" ] || { echo "No hay IP 10.20.10.x. Habilita la VPC primero."; exit 1; }
+ 
+ echo "== 1/8 Sistema y paquetes"
+-apt-get update && apt-get -y upgrade
++# grub-pc: apuntar al disco raíz real (la imagen trae un disco que no existe); solo BIOS
++fijar_grub() {
++  if dpkg -s grub-pc >/dev/null 2>&1 && [ ! -d /sys/firmware/efi ]; then
++    local d; d="$(lsblk -no PKNAME "$(findmnt -no SOURCE /)" | head -n1)"
++    [ -n "$d" ] && echo "grub-pc grub-pc/install_devices multiselect /dev/$d" | debconf-set-selections && echo "grub-pc -> /dev/$d"
++  fi
++}
++fijar_grub
++apt-get update && apt-get -y -o Dpkg::Options::=--force-confold -o Dpkg::Options::=--force-confdef upgrade
+ apt-get install -y curl ca-certificates ufw sudo tar openssh-client python3 python3-venv python3-pip git jq
+ hostnamectl set-hostname servermain
+ mkdir -p /etc/systemd/journald.conf.d
+@@ -49,8 +57,8 @@
+ descargar "https://github.com/prometheus/prometheus/releases/download/v${PROM_VER}/prometheus-${PROM_VER}.linux-${ARCH}.tar.gz" promtool /usr/local/bin/promtool
+ install -d -o prometheus -g prometheus /var/lib/prometheus
+ install -d /etc/prometheus/reglas
+-cp "$CONF/prometheus/prometheus.yml" /etc/prometheus/
+-cp "$CONF/prometheus/reglas/"*.yml /etc/prometheus/reglas/
++install -m 0640 -o root -g prometheus "$CONF/prometheus/prometheus.yml" /etc/prometheus/
++install -m 0640 -o root -g prometheus "$CONF/prometheus/reglas/"*.yml /etc/prometheus/reglas/
+ promtool check config /etc/prometheus/prometheus.yml
+ servicio prometheus prometheus "/usr/local/bin/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/var/lib/prometheus --storage.tsdb.retention.time=7d --web.listen-address=127.0.0.1:9090"
+ 
+@@ -59,14 +67,14 @@
+ descargar "https://github.com/prometheus/alertmanager/releases/download/v${AM_VER}/alertmanager-${AM_VER}.linux-${ARCH}.tar.gz" alertmanager /usr/local/bin/alertmanager
+ descargar "https://github.com/prometheus/alertmanager/releases/download/v${AM_VER}/alertmanager-${AM_VER}.linux-${ARCH}.tar.gz" amtool /usr/local/bin/amtool
+ install -d -o alertmanager -g alertmanager /var/lib/alertmanager /etc/alertmanager
+-cp "$CONF/alertmanager/alertmanager.yml" /etc/alertmanager/
++install -m 0640 -o root -g alertmanager "$CONF/alertmanager/alertmanager.yml" /etc/alertmanager/
+ amtool check-config /etc/alertmanager/alertmanager.yml
+ servicio alertmanager alertmanager "/usr/local/bin/alertmanager --config.file=/etc/alertmanager/alertmanager.yml --storage.path=/var/lib/alertmanager --web.listen-address=127.0.0.1:9093 --cluster.listen-address="
+ 
+ echo "== 4/8 blackbox_exporter $BB_VER (solo 127.0.0.1:9115) y node_exporter"
+ usuario blackbox; usuario node_exporter
+ descargar "https://github.com/prometheus/blackbox_exporter/releases/download/v${BB_VER}/blackbox_exporter-${BB_VER}.linux-${ARCH}.tar.gz" blackbox_exporter /usr/local/bin/blackbox_exporter
+-install -d /etc/blackbox; cp "$CONF/prometheus/blackbox.yml" /etc/blackbox/
++install -d /etc/blackbox; install -m 0640 -o root -g blackbox "$CONF/prometheus/blackbox.yml" /etc/blackbox/
+ servicio blackbox_exporter blackbox "/usr/local/bin/blackbox_exporter --config.file=/etc/blackbox/blackbox.yml --web.listen-address=127.0.0.1:9115"
+ descargar "https://github.com/prometheus/node_exporter/releases/download/v${NODE_EXP_VER}/node_exporter-${NODE_EXP_VER}.linux-${ARCH}.tar.gz" node_exporter /usr/local/bin/node_exporter
+ servicio node_exporter node_exporter "/usr/local/bin/node_exporter --web.listen-address=127.0.0.1:9100"
+diff -ru respaldo-2026-12-11-1710/configuraciones/alertmanager/alertmanager.yml implementacion/configuraciones/alertmanager/alertmanager.yml
+--- respaldo-2026-12-11-1710/configuraciones/alertmanager/alertmanager.yml	2026-12-11 17:10:17
++++ implementacion/configuraciones/alertmanager/alertmanager.yml	2026-12-11 17:10:24
+@@ -3,7 +3,7 @@
+ route:
+   receiver: hermes
+   group_by: ['alertname', 'nodo']
+-  group_wait: 10s
++  group_wait: 5s
+   group_interval: 1m
+   repeat_interval: 30m
+ receivers:
+diff -ru respaldo-2026-12-11-1710/configuraciones/prometheus/prometheus.yml implementacion/configuraciones/prometheus/prometheus.yml
+--- respaldo-2026-12-11-1710/configuraciones/prometheus/prometheus.yml	2026-12-11 17:10:17
++++ implementacion/configuraciones/prometheus/prometheus.yml	2026-12-11 17:10:24
+@@ -1,7 +1,7 @@
+ # prometheus.yml — servermain (10.20.10.10). Recolecta cada 15 s por la VPC.
+ global:
+   scrape_interval: 15s
+-  evaluation_interval: 15s
++  evaluation_interval: 5s
+ 
+ rule_files:
+   - /etc/prometheus/reglas/*.yml
+@@ -36,6 +36,8 @@
+ 
+   # Sondas desde fuera del servicio (blackbox): ¿responde de verdad la web?
+   - job_name: blackbox_http
++    scrape_interval: 5s
++    scrape_timeout: 4s
+     metrics_path: /probe
+     params: {module: [http_2xx]}
+     static_configs:
+diff -ru respaldo-2026-12-11-1710/configuraciones/prometheus/reglas/alertas.yml implementacion/configuraciones/prometheus/reglas/alertas.yml
+--- respaldo-2026-12-11-1710/configuraciones/prometheus/reglas/alertas.yml	2026-12-11 17:10:17
++++ implementacion/configuraciones/prometheus/reglas/alertas.yml	2026-12-11 17:10:24
+@@ -4,7 +4,7 @@
+     rules:
+       - alert: ServicioWebCaido
+         expr: probe_success{job="blackbox_http"} == 0
+-        for: 1m
++        for: 10s
+         labels: {severidad: media}
+         annotations:
+           resumen: "{{ $labels.servicio }} no responde en {{ $labels.nodo }}"

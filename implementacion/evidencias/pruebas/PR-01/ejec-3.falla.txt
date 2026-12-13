@@ -1,0 +1,2 @@
+falla=1797039630.762578110 # 02:40:30.763 systemctl stop apache2
+inactive

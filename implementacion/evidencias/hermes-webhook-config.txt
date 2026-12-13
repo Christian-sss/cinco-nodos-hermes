@@ -1,0 +1,19 @@
+ok
+    ○ NOVITA_API_KEY
+    ○ NOVITA_BASE_URL
+    ○ RAMP_ROUTER_API_KEY
+    ○ ROUTER_API_KEY
+    ○ RAMP_ROUTER_BASE_URL
+    ○ TOKENHUB_API_KEY
+    ○ TOKENHUB_BASE_URL
+
+mode: manual
+--
+cron_mode: deny
+--
+unattended_mode: deny
+--
+deny:
+127.0.0.1
+8644
+telegram

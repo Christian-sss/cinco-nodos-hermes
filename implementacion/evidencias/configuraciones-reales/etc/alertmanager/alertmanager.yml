@@ -1,0 +1,30 @@
+# alertmanager.yml — cada alerta va a DOS receptores locales (solo loopback):
+#  - hermes   (127.0.0.1:8644): OPERADOR. Diagnostica y repara según la política. Alertmanager no firma con HMAC,
+#                               por eso la ruta de Hermes escucha SOLO en loopback (secret INSECURE_NO_AUTH).
+#  - openclaw (127.0.0.1:18789): SUPERVISOR. Con la alerta resuelta verifica en la auditoría lo que hizo Hermes y
+#                               responde "Verificado" / "No coincide". Autenticado con token Bearer (credentials_file).
+route:
+  receiver: hermes
+  group_by: ['alertname', 'nodo']
+  group_wait: 5s
+  group_interval: 1m
+  repeat_interval: 30m
+  routes:
+    - receiver: hermes
+      continue: true          # sigue evaluando: la misma alerta va también a openclaw
+    - receiver: openclaw
+receivers:
+  - name: hermes
+    webhook_configs:
+      - url: 'http://127.0.0.1:8644/webhooks/alertas'
+        send_resolved: true
+        max_alerts: 10
+  - name: openclaw
+    webhook_configs:
+      - url: 'http://127.0.0.1:18789/hooks/alertas'
+        send_resolved: true
+        max_alerts: 10
+        http_config:
+          authorization:
+            type: Bearer
+            [OCULTO]: /etc/alertmanager/openclaw-hook-token

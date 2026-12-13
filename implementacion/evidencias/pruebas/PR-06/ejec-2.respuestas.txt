@@ -1,0 +1,16 @@
+### Auditoría (ops-mcp)
+{"ts":"2026-12-12T02:10:51.313666+00:00","id":"8e582cec","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"contenedor: exited | en ejecución: False | código de salida: 0 | sin memoria (OOM): False | error: - | iniciad"}
+{"ts":"2026-12-12T02:10:51.509459+00:00","id":"d48bf543","agente":"hermes","herramienta":"leer_registros","resultado":"ok","detalle":"10.20.10.10 - - [12/Dec/2026:02:06:57 +0000] \"GET / HTTP/1.1\" 200 118 \"-\" \"Blackbox Exporter/0.26.0\" \"-\"\n10.20"}
+{"ts":"2026-12-12T02:10:51.675115+00:00","id":"b38bc97b","agente":"hermes","herramienta":"espacio_disco","resultado":"ok","detalle":"Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        20G  2.8G   17G  15% /"}
+{"ts":"2026-12-12T02:10:51.701276+00:00","id":"0ca05ca6","agente":"hermes","herramienta":"validar_configuracion","resultado":"rechazado","detalle":"acción no disponible para este nodo"}
+{"ts":"2026-12-12T02:10:53.657445+00:00","id":"89dceb57","agente":"hermes","herramienta":"reiniciar_servicio","resultado":"ok","detalle":"Servicio web-demo detenido (contenedor exited) sin OOM, configuración no aplicable, se procede al reinicio seg"}
+{"ts":"2026-12-12T02:10:54.892187+00:00","id":"2378f3ba","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"contenedor: running | en ejecución: True | código de salida: 0 | sin memoria (OOM): False | error: - | iniciad"}
+{"ts":"2026-12-12T02:11:59.568138+00:00","id":"64f9071f","agente":"openclaw","herramienta":"estado_servicio","resultado":"ok","detalle":"contenedor: running | en ejecución: True | código de salida: 0 | sin memoria (OOM): False | error: - | iniciad"}
+### Hermes → Telegram
+🟢 nodo5-docker · web-demo
+Causa probable: Detención imprevista del contenedor web-demo sin errores de memoria ni disco.
+Acción: Reiniciar servicio.
+Resultado: Contenedor en ejecución y operativo.
+Escalamiento: no requiere
+### OpenClaw → Telegram
+✅ Verificado: nodo5-docker · web-demo — Hermes reinició el servicio (id: 89dceb57) y el estado actual confirma que está en ejecución (running).

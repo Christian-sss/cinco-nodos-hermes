@@ -1,0 +1,15 @@
+Saved MCP server "ops" to /home/openclaw/.openclaw/openclaw.json.
+### probe
+MCP check (/home/openclaw/.openclaw/openclaw.json):
+- ops: 7 tools, resources, prompts, Codex approval auto
+  i tools have no safety annotations; calls require approval in prompting session postures
+### status
+[36m[state/sqlite][39m [90mSQLite read-only snapshot for /home/openclaw/.openclaw/state/openclaw.sqlite: 1.4 MiB, budget 302 seconds[39m
+[36m[state/sqlite][39m [90mSQLite read-only snapshot for /home/openclaw/.openclaw/state/openclaw.sqlite: 1.4 MiB, budget 302 seconds[39m
+[36m[state/sqlite][39m [90mSQLite read-only snapshot for /home/openclaw/.openclaw/state/openclaw.sqlite: 1.4 MiB, budget 302 seconds[39m
+MCP server status (/home/openclaw/.openclaw/openclaw.json):
+- ops: stdio
+  launch: /usr/local/bin/ops-mcp-openclaw (cwd=/opt/ops-mcp)
+  timeouts: connect=30000ms request=60000ms
+{"generatedAt": "2026-12-12T00:09:11.426Z", "servers": {"ops": {"launch": "/usr/local/bin/ops-mcp-op
+['auditoria_reciente', 'consultas_activas_bd', 'espacio_disco', 'estado_servicio', 'leer_registros', 'listar_nodos', 'validar_configuracion']

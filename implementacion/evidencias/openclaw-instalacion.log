@@ -1,0 +1,27 @@
+Installing Node 24.22.1 (user-space)...
+Installing OpenClaw (latest)...
+
+added 335 packages in 48s
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+OpenClaw installed (OpenClaw 2026.12.9 (1ffc7c2)).
+
+Warning: PATH missing prefix bin dir: /home/openclaw/.openclaw/bin
+  This directory was not on PATH when the installer started.
+  For this shell, run:
+    export PATH='/home/openclaw/.openclaw/bin':"$PATH"; hash -r
+  For future shells, check your shell startup file.
+Run /home/openclaw/.openclaw/bin/openclaw onboard to finish setup.
+Support: https://community.openclaw.ai/
+rc=0
+total 24
+drwx------ 5 openclaw openclaw 4096 Dec 12 01:05 .
+drwx------ 4 openclaw openclaw 4096 Dec 12 01:04 ..
+drwx------ 2 openclaw openclaw 4096 Dec 12 01:05 bin
+drwx------ 2 openclaw openclaw 4096 Dec 12 01:05 logs
+-rw------- 1 openclaw openclaw  169 Dec 12 00:05 secretos.env
+drwx------ 3 openclaw openclaw 4096 Dec 12 01:04 tools
+-rw------- 1 openclaw openclaw 169 Dec 12 00:05 /home/openclaw/.openclaw/secretos.env

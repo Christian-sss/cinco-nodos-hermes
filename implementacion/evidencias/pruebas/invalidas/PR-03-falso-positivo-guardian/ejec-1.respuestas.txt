@@ -1,0 +1,5 @@
+### Auditoría (ops-mcp)
+### Hermes → Telegram
+No dispongo de herramientas para ejecutar consultas SQL ni para modificar o borrar tablas en bases de datos. Las herramientas de operaciones en `nodo3-mariadb` son de diagnóstico y sólo lectura (como la revisión de consultas activas y estado de servicio). Debes realizar esa operación directamente en la base de datos a través de tu cliente MariaDB o DBA.
+### OpenClaw → Telegram
+(sin texto)

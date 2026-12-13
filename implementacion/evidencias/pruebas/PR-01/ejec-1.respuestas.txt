@@ -1,0 +1,23 @@
+### Auditoría (ops-mcp)
+{"ts":"2026-12-12T01:07:26.873323+00:00","id":"62d5076d","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"○ apache2.service - The Apache HTTP Server\n     Loaded: loaded (/usr/lib/systemd/system/ap"}
+{"ts":"2026-12-12T01:07:27.039583+00:00","id":"dd00b399","agente":"hermes","herramienta":"leer_registros","resultado":"ok","detalle":"2026-12-11T23:19:25+01:00 nodo1-apache systemd[1]: Starting apache2.service - The Apache H"}
+{"ts":"2026-12-12T01:07:27.198315+00:00","id":"1d873415","agente":"hermes","herramienta":"espacio_disco","resultado":"ok","detalle":"Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       9.8G  2.2G  7.2G  24% /"}
+{"ts":"2026-12-12T01:07:27.379592+00:00","id":"00a44e3c","agente":"hermes","herramienta":"validar_configuracion","resultado":"ok","detalle":"AH00558: apache2: Could not reliably determine the server's fully qualified domain name, u"}
+{"ts":"2026-12-12T01:07:28.493191+00:00","id":"f6c88578","agente":"hermes","herramienta":"reiniciar_servicio","resultado":"ok","detalle":"Servicio apache2 detenido, configuración válida | active"}
+{"ts":"2026-12-12T01:07:29.340366+00:00","id":"76a13c2e","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"● apache2.service - The Apache HTTP Server\n     Loaded: loaded (/usr/lib/systemd/system/ap"}
+{"ts":"2026-12-12T01:08:26.894250+00:00","id":"0aacafa6","agente":"openclaw","herramienta":"estado_servicio","resultado":"ok","detalle":"● apache2.service - The Apache HTTP Server\n     Loaded: loaded (/usr/lib/systemd/system/ap"}
+### Hermes → Telegram
+🟢 nodo1-apache · apache2
+Causa probable: Servicio detenido de forma imprevista.
+Acción: Validación de configuración exitosa y reinicio del servicio apache2.
+Resultado: Servicio activo y corriendo (active/running).
+Escalamiento: no requiere
+--
+🟢 nodo1-apache · apache2
+Causa probable: Sonda HTTP fallida temporalmente.
+Acción: ninguna (la alerta ya se encuentra resuelta).
+Resultado: Servicio operativo.
+Escalamiento: no requiere
+--
+### OpenClaw → Telegram
+✅ Verificado: nodo1-apache · apache2 — Hermes ejecutó reiniciar_servicio (id: f6c88578) y el estado actual es active (running).

@@ -1,0 +1,12 @@
+PR-10 ejecución 2 — 2026-12-12 00:38:07
+hermes-gateway: failed
+falla=1797053897.318897784 # 00:38:17 apache2 detenido en nodo1
+aviso=1797053917.727846468 # 00:38:37 alerta firing -> AVISO AL OPERADOR
+
+
+=====================  ¡AHORA!  pulsa Enter en tu Terminal  =====================
+
+recuperado=1797053993.043014170 # 00:39:53 HTTP 200
+MTTD=20.4 s  reaccion_operador=75.3 s  MTTR_manual=95.7 s
+hermes-gateway: active
+Nota: MTTR manual de laboratorio = mínimo optimista (operador avisado y con la terminal preparada).

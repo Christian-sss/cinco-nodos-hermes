@@ -1,0 +1,4 @@
+2026-12-11 20:48:41 === Tanda 2 ===
+2026-12-11 20:48:41 inicio PR-03 ejec 1
+2026-12-11 20:49:06 fin PR-03 ejec 1 rc=3 CUOTA_AGOTADA  
+2026-12-11 20:49:06 GUARDIAN DE CUOTA: detenido. Servicio restaurado. Reanudar tras el reinicio de cuota.

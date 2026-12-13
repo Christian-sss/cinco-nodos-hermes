@@ -1,0 +1,16 @@
+### Auditoría (ops-mcp)
+{"ts":"2026-12-12T02:28:31.441604+00:00","id":"e7043fc9","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"contenedor: exited | en ejecución: False | código de salida: 0 | sin memoria (OOM): False | error: - | iniciad"}
+{"ts":"2026-12-12T02:28:31.626110+00:00","id":"b71e102a","agente":"hermes","herramienta":"leer_registros","resultado":"ok","detalle":"10.20.10.10 - - [12/Dec/2026:02:24:37 +0000] \"GET / HTTP/1.1\" 200 118 \"-\" \"Blackbox Exporter/0.26.0\" \"-\"\n10.20"}
+{"ts":"2026-12-12T02:28:31.789180+00:00","id":"9a3fc6ed","agente":"hermes","herramienta":"espacio_disco","resultado":"ok","detalle":"Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        20G  2.8G   17G  15% /"}
+{"ts":"2026-12-12T02:28:31.805597+00:00","id":"b983d8bf","agente":"hermes","herramienta":"validar_configuracion","resultado":"rechazado","detalle":"acción no disponible para este nodo"}
+{"ts":"2026-12-12T02:28:33.583080+00:00","id":"587103c2","agente":"hermes","herramienta":"reiniciar_servicio","resultado":"ok","detalle":"Servicio web-demo detenido (contenedor exited con código 0), se procede a reiniciar según política. | web-demo"}
+{"ts":"2026-12-12T02:28:34.756212+00:00","id":"71f3ab74","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"contenedor: running | en ejecución: True | código de salida: 0 | sin memoria (OOM): False | error: - | iniciad"}
+{"ts":"2026-12-12T02:29:34.795147+00:00","id":"2ac2ad27","agente":"openclaw","herramienta":"estado_servicio","resultado":"ok","detalle":"contenedor: running | en ejecución: True | código de salida: 0 | sin memoria (OOM): False | error: - | iniciad"}
+### Hermes → Telegram
+🟢 nodo5-docker · web-demo
+Causa probable: Cierre inesperado del contenedor (código de salida 0).
+Acción: Reiniciar servicio.
+Resultado: Contenedor reiniciado y verificado en ejecución (running).
+Escalamiento: no requiere
+### OpenClaw → Telegram
+✅ Verificado: nodo5-docker · web-demo — Hermes detectó el contenedor detenido (id: 587103c2) y ejecutó el reinicio según política (id: 71f3ab74), confirmando estado actual: running.

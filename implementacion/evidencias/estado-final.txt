@@ -1,0 +1,14 @@
+apache	nodo1-apache	up
+blackbox_http	nodo1-apache	up
+blackbox_http	nodo2-nginx	up
+blackbox_http	nodo5-docker	up
+cadvisor	nodo5-docker	up
+mariadb	nodo3-mariadb	up
+nginx	nodo2-nginx	up
+node	nodo1-apache	up
+node	nodo2-nginx	up
+node	nodo3-mariadb	up
+node	nodo4-postgres	up
+node	nodo5-docker	up
+postgres	nodo4-postgres	up
+prometheus	127.0.0.1:9090	up

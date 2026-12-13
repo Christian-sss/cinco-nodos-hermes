@@ -1,0 +1,12 @@
+PR-10 ejecución 1 — 2026-12-12 00:34:02
+hermes-gateway: failed
+falla=1797053652.509252141 # 00:34:12 apache2 detenido en nodo1
+aviso=1797053673.070887421 # 00:34:33 alerta firing -> AVISO AL OPERADOR
+recuperado=1797053713.024467047 # 00:35:13 HTTP 200
+MTTD=20.6 s  reaccion_operador=40.0 s  MTTR_manual=60.5 s
+2026-12-12T06:34:12+01:00 nodo1-apache systemd[1]: Stopped apache2.service - The Apache HTTP Server.
+2026-12-12T06:35:10+01:00 nodo1-apache systemd[1]: Starting apache2.service - The Apache HTTP Server...
+2026-12-12T06:35:10+01:00 nodo1-apache apachectl[8468]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1. Set the 'ServerName' directive globally to suppress this message
+2026-12-12T06:35:10+01:00 nodo1-apache systemd[1]: Started apache2.service - The Apache HTTP Server.
+hermes-gateway: active
+Nota: MTTR manual de laboratorio = mínimo optimista (operador avisado y con la terminal preparada).

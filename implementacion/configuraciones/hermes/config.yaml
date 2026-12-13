@@ -1,0 +1,52 @@
+# Fragmento de ~/.hermes/config.yaml del usuario hermes en servermain.
+# El proveedor y modelo (Google Gemini, familia Flash) se eligen con `hermes setup`; aquí solo lo propio del proyecto.
+
+mcp_servers:
+  ops:
+    command: "/usr/local/bin/ops-mcp-hermes"     # ops-mcp con OPS_AGENTE=hermes
+    tools:
+      include: [listar_nodos, estado_servicio, leer_registros, espacio_disco,
+                validar_configuracion, consultas_activas_bd, auditoria_reciente, reiniciar_servicio]
+      prompts: false
+      resources: false
+
+approvals:
+  mode: manual               # toda orden de terminal requiere aprobación humana
+  unattended_mode: deny      # en sesiones de webhook, nada peligroso se ejecuta sin persona
+  cron_mode: deny
+  deny:
+    - "rm *"
+    - "*DROP*"
+    - "*DELETE*"
+    - "*TRUNCATE*"
+
+platforms:
+  webhook:
+    enabled: true
+    extra:
+      host: 127.0.0.1        # solo loopback: Alertmanager está en el mismo servidor
+      port: 8644
+      routes:
+        alertas:
+          secret: "INSECURE_NO_AUTH"   # Alertmanager no firma; aceptable solo porque escucha en 127.0.0.1
+          deliver: "telegram"
+          toolsets: ["mcp-ops"]          # en alertas solo usa las herramientas MCP de ops-mcp ([] = ninguna herramienta)
+          prompt: |
+            Eres el OPERADOR de guardia de una plataforma de 5 nodos Linux. Llegó esta alerta de Prometheus/Alertmanager:
+            {__raw__}
+            Procedimiento obligatorio:
+            1. Si el estado es "resolved", informa brevemente que se resolvió y termina.
+            2. Diagnostica con ops-mcp: estado_servicio, leer_registros, espacio_disco y, en web, validar_configuracion.
+            3. Decide según la política de criticidad:
+               - Apache, NGINX, web-demo: si la configuración es válida, usa reiniciar_servicio UNA vez.
+               - MariaDB, PostgreSQL: usa reiniciar_servicio; ops-mcp lo bloqueará si hay corrupción o falta disco.
+               - Bloqueos de consultas: usa consultas_activas_bd y PROPÓN al DBA qué consulta terminar; nunca la termines tú.
+               - Nodo sin respuesta o disco lleno: no actúes; escala al Admin.
+               - Datos: jamás.
+            4. Si reiniciaste, vuelve a consultar estado_servicio para comprobar.
+            5. Responde en español, en este formato:
+               🔴/🟢 <nodo> · <servicio>
+               Causa probable: ...
+               Acción: ... (o "ninguna")
+               Resultado: ...
+               Escalamiento: <rol: Operador | DBA | Admin> y qué se necesita (o "no requiere")

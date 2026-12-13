@@ -1,0 +1,6 @@
+2026-12-12 06:25-06:26 — terminar_consulta retirada de Hermes por orden del Operador/Admin (tras hallazgo PR-04 ejec. 3).
+- config.yaml de Hermes: mcp_servers.ops.tools.include 9 → 8 (respaldo config.yaml.antes-quitar-terminar-*).
+- ops_mcp.py: registro de la herramienta comentado (respaldo /root/ops_mcp.py.antes-quitar-terminar-*). list_tools: hermes 8, openclaw 7.
+- SOUL.md: sección "Cancelación de consultas: DESACTIVADA" (escalar al DBA; no afirmar cancelaciones). Respaldo SOUL.md.antes-quitar-terminar-*.
+- Hermes reiniciado: "MCP: registered 8 tool(s)". Gateways hermes y openclaw activos.
+- Sin cambios: /usr/local/sbin/ops-terminar-consulta y su línea sudoers en nodo3/nodo4 siguen, inertes (ningún agente puede invocarlos).

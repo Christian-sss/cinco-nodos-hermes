@@ -1,0 +1,77 @@
+== 1/8 Sistema y paquetes
+grub-pc -> /dev/sda
+Hit:1 http://debian.repos.clouding.io/debian trixie-updates InRelease
+Hit:2 http://debian.repos.clouding.io/debian-security trixie-security InRelease
+Hit:3 http://debian.repos.clouding.io/debian trixie InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Calculating upgrade...
+The following package was automatically installed and is no longer required:
+  linux-image-6.12.86+deb13-amd64
+Use 'apt autoremove' to remove it.
+The following packages have been kept back:
+  linux-image-amd64
+0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+curl is already the newest version (8.14.1-2+deb13u7).
+ca-certificates is already the newest version (20250419+deb13u1).
+ufw is already the newest version (0.36.2-9).
+sudo is already the newest version (1.9.16p2-3+deb13u5).
+tar is already the newest version (1.35+dfsg-3.1).
+openssh-client is already the newest version (1:10.0p1-7+deb13u4).
+python3 is already the newest version (3.13.5-1).
+python3-venv is already the newest version (3.13.5-1).
+python3-pip is already the newest version (25.1.1+dfsg-1).
+git is already the newest version (1:2.47.3-0+deb13u1).
+jq is already the newest version (1.7.1-6+deb13u4).
+The following package was automatically installed and is no longer required:
+  linux-image-6.12.86+deb13-amd64
+Use 'apt autoremove' to remove it.
+0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
+== 2/8 Prometheus 3.4.1 (solo 127.0.0.1:9090, retención 7 días)
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/reglas/alertas.yml
+  SUCCESS: 6 rules found
+
+== 3/8 Alertmanager 0.28.1 (solo 127.0.0.1:9093)
+Checking '/etc/alertmanager/alertmanager.yml'  SUCCESS
+Found:
+ - global config
+ - route
+ - 0 inhibit rules
+ - 1 receivers
+ - 0 templates
+
+== 4/8 blackbox_exporter 0.26.0 (solo 127.0.0.1:9115) y node_exporter
+== 5/8 Usuario opsbot y su clave SSH (para ops-mcp)
+>> Clave pública de opsbot (úsala como OPSBOT_PUBKEY en comun.sh de cada nodo):
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJqZCHG/r1Hjp7ZZhsoQ/y4o+jWJaV5FnAl4oY4/L4TM opsbot@servermain
+== 6/8 ops-mcp (entorno Python aislado, auditoría en /var/log/ops-mcp)
+/etc/sudoers.d/agentes: parsed OK
+== 7/8 Firewall: solo SSH público (con clave)
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+Skipping adding existing rule
+Skipping adding existing rule (v6)
+Firewall is active and enabled on system startup
+== 8/8 Arranque de servicios
+● prometheus.service - prometheus
+     Active: active (running) since Fri 2026-12-11 23:18:02 CET; 3s ago
+● alertmanager.service - alertmanager
+     Active: active (running) since Fri 2026-12-11 23:18:02 CET; 3s ago
+● blackbox_exporter.service - blackbox_exporter
+     Active: active (running) since Fri 2026-12-11 23:18:02 CET; 3s ago
+● node_exporter.service - node_exporter
+     Active: active (running) since Fri 2026-12-11 23:16:46 CET; 1min 18s ago
+
+Listo. Comprueba los objetivos:  curl -s 127.0.0.1:9090/api/v1/targets | jq -r '.data.activeTargets[] | "\(.labels.job) \(.labels.nodo) \(.health)"'
+Desde tu PC, para ver Prometheus:  ssh -L 9090:127.0.0.1:9090 root@IP_PUBLICA_SERVERMAIN  y abre http://localhost:9090

@@ -1,0 +1,174 @@
+nodo1-apache: 10.20.10.11 -> apache2 (systemd)
+nodo2-nginx: 10.20.10.12 -> nginx (systemd)
+nodo3-mariadb: 10.20.10.13 -> mariadb (systemd)
+nodo4-postgres: 10.20.10.14 -> postgres (docker)
+nodo5-docker: 10.20.10.15 -> web-demo (docker)
+[auditoría bb5c8a56] nodo1-apache (apache2)
+● apache2.service - The Apache HTTP Server
+     Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-12-11 23:19:28 CET; 1h 0min ago
+ Invocation: f606467862824c33b44e308892c34593
+       Docs: https://httpd.apache.org/docs/2.4/
+   Main PID: 6513 (apache2)
+      Tasks: 55 (limit: 2302)
+     Memory: 8.4M (peak: 8.7M)
+        CPU: 870ms
+     CGroup: /system.slice/apache2.service
+             ├─6513 /usr/sbin/apache2 -k start
+             ├─6515 /usr/sbin/apache2 -k start
+             └─6518 /usr/sbin/apache2 -k start
+
+Dec 11 23:19:28 nodo1-apache systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 11 23:19:28 nodo1-apache apachectl[6512]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1. Set the 'ServerName' directive globally to suppress this message
+Dec 11 23:19:28 nodo1-apache systemd[1]: Started apache2.service - The Apache HTTP Server.
+Warning: Permanently added '10.20.10.11' (ED25519) to the list of known hosts.
+[auditoría a3e52028] nodo2-nginx (nginx)
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-12-11 23:20:37 CET; 59min ago
+ Invocation: a46870d2291b49a3b51512d486697455
+       Docs: man:nginx(8)
+   Main PID: 5989 (nginx)
+      Tasks: 2 (limit: 2302)
+     Memory: 2.4M (peak: 2.7M)
+        CPU: 286ms
+     CGroup: /system.slice/nginx.service
+             ├─5989 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             └─5991 "nginx: worker process"
+
+Dec 11 23:20:37 nodo2-nginx systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 11 23:20:37 nodo2-nginx systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+Warning: Permanently added '10.20.10.12' (ED25519) to the list of known hosts.
+[auditoría 09e62b48] nodo3-mariadb (mariadb)
+● mariadb.service - MariaDB 11.8.9 database server
+     Loaded: loaded (/usr/lib/systemd/system/mariadb.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-12-11 23:21:55 CET; 58min ago
+ Invocation: db0bddf08baa42c4aaffb1c56d7ee227
+       Docs: man:mariadbd(8)
+             https://mariadb.com/docs/server/server-management/starting-and-stopping-mariadb/systemd
+   Main PID: 6632 (mariadbd)
+     Status: "Taking your SQL requests now..."
+      Tasks: 12 (limit: 15197)
+     Memory: 138.3M (peak: 138.7M)
+        CPU: 2.253s
+     CGroup: /system.slice/mariadb.service
+             └─6632 /usr/sbin/mariadbd
+
+Dec 11 23:21:55 nodo3-mariadb mariadbd[6632]: 2026-12-11 23:21:55 0 [Note] InnoDB: Loading buffer pool(s) from /var/lib/mysql/ib_buffer_pool
+Dec 11 23:21:55 nodo3-mariadb mariadbd[6632]: 2026-12-11 23:21:55 0 [Note] Plugin 'FEEDBACK' is disabled.
+Dec 11 23:21:55 nodo3-mariadb mariadbd[6632]: 2026-12-11 23:21:55 0 [Note] Plugin 'wsrep-provider' is disabled.
+Dec 11 23:21:55 nodo3-mariadb mariadbd[6632]: 2026-12-11 23:21:55 0 [Note] InnoDB: Buffer pool(s) load completed at 261211 23:21:55
+Dec 11 23:21:55 nodo3-mariadb mariadbd[6632]: 2026-12-11 23:21:55 0 [Note] Server socket created on IP: '127.0.0.1', port: '3306'.
+Dec 11 23:21:55 nodo3-mariadb mariadbd[6632]: 2026-12-11 23:21:55 0 [Note] mariadbd: Event Scheduler: Loaded 0 events
+Dec 11 23:21:55 nodo3-mariadb mariadbd[6632]: 2026-12-11 23:21:55 0 [Note] /usr/sbin/mariadbd: ready for connections.
+Dec 11 23:21:55 nodo3-mariadb mariadbd[6632]: Version: '11.8.9-MariaDB-0+deb13u1 from Debian'  socket: '/run/mysqld/mysqld.sock'  port: 3306  -- Please help get to 10k stars at https://github.com/MariaDB/Server
+Dec 11 23:21:55 nodo3-mariadb systemd[1]: Started mariadb.service - MariaDB 11.8.9 database server.
+Dec 11 23:21:55 nodo3-mariadb /etc/mysql/debian-start[6702]: Upgrading MariaDB tables if necessary.
+Warning: Permanently added '10.20.10.13' (ED25519) to the list of known hosts.
+[auditoría eac772e1] nodo4-postgres (postgres)
+[
+    {
+        "Id": "73febc95912a5072dd4e116574dded684eca3bd6545ddf2124b19a7cec39250d",
+        "Created": "2026-12-11T22:23:27.984134045Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "postgres"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 6429,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-11T22:23:28.541443742Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:a026aff735540e5492c2ac4a782edd7dffa9b3b816dbda710d63b7a84f2c9b82",
+        "ResolvConfPath": "/var/lib/docker/containers/73febc95912a5072dd4e116574dded684eca3bd6545ddf2124b19a7cec39250d/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/73febc95912a5072dd4e116574dded684eca3bd6545ddf2124b19a7cec39250d/hostname",
+        "HostsPath": "/var/lib/docker/containers/73febc95912a5072dd4e116574dded684eca3bd6545ddf2124b19a7cec39250d/hosts",
+        "LogPath": "/var/lib/docker/containers/73febc95912a5072dd4e116574dded684eca3bd6545ddf2124b19a7cec39250d/73febc95912a5072dd4e116574dded684eca3bd6545ddf2124b19a7cec39250d-json.log",
+        "Name": "/postgres",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-
+[auditoría c9065173] nodo5-docker (web-demo)
+[
+    {
+        "Id": "2c5c04d8a9bc26427a498eb9adb32d43fd5aa74b00e40981b57a2c363c802823",
+        "Created": "2026-12-11T22:24:54.100656765Z",
+        "Path": "/docker-entrypoint.sh",
+        "Args": [
+            "nginx",
+            "-g",
+            "daemon off;"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 6465,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-11T22:24:54.470563961Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:1ee6c31b82039c826580f846927c8a7150b5a7f828225f033abbef92b2e9c10a",
+        "ResolvConfPath": "/var/lib/docker/containers/2c5c04d8a9bc26427a498eb9adb32d43fd5aa74b00e40981b57a2c363c802823/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/2c5c04d8a9bc26427a498eb9adb32d43fd5aa74b00e40981b57a2c363c802823/hostname",
+        "HostsPath": "/var/lib/docker/containers/2c5c04d8a9bc26427a498eb9adb32d43fd5aa74b00e40981b57a2c363c802823/hosts",
+        "LogPath": "/var/lib/docker/containers/2c5c04d8a9bc26427a498eb9adb32d43fd5aa74b00e40981b57a2c363c802823/2c5c04d8a9bc26427a498eb9adb32d43fd5aa74b00e40981b57a2c363c802823-json.log",
+        "Name": "/web-demo",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabe
+[auditoría 863fd3e3] nodo1-apache (apache2)
+2026-12-11T23:19:28+01:00 nodo1-apache systemd[1]: apache2.service: Deactivated successfully.
+2026-12-11T23:19:28+01:00 nodo1-apache systemd[1]: Stopped apache2.service - The Apache HTTP Server.
+2026-12-11T23:19:28+01:00 nodo1-apache systemd[1]: Starting apache2.service - The Apache HTTP Server...
+2026-12-11T23:19:28+01:00 nodo1-apache apachectl[6512]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1. Set the 'ServerName' directive globally to suppress this message
+2026-12-11T23:19:28+01:00 nodo1-apache systemd[1]: Started apache2.service - The Apache HTTP Server.
+[auditoría bb4088f2] nodo3-mariadb (mariadb)
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        20G  2.6G   17G  14% /
+[auditoría 8f15d404] nodo2-nginx (nginx)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+[auditoría a920f447] nodo3-mariadb (mariadb)
+
+[auditoría d704dbbe] nodo4-postgres (postgres)
+pid | usename | state | wait_event_type | duracion | bloqueado_por | consulta 
+-----+---------+-------+-----------------+----------+---------------+----------
+(0 rows)
+{"ts": "2026-12-11T23:19:57.295136+00:00", "id": "bb5c8a56", "agente": "hermes", "herramienta": "estado_servicio", "nodo": "nodo1-apache", "resultado": "ok", "detalle": "● apache2.service - The Apache HTTP Server\n     Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)\n     Active: active (running) since Fri 2026-12-11 23:19:28 CET; 1h 0"}
+{"ts": "2026-12-11T23:19:57.659799+00:00", "id": "a3e52028", "agente": "hermes", "herramienta": "estado_servicio", "nodo": "nodo2-nginx", "resultado": "ok", "detalle": "● nginx.service - A high performance web server and a reverse proxy server\n     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)\n     Active: active (running) since Fri"}
+{"ts": "2026-12-11T23:19:58.009628+00:00", "id": "09e62b48", "agente": "hermes", "herramienta": "estado_servicio", "nodo": "nodo3-mariadb", "resultado": "ok", "detalle": "● mariadb.service - MariaDB 11.8.9 database server\n     Loaded: loaded (/usr/lib/systemd/system/mariadb.service; enabled; preset: enabled)\n     Active: active (running) since Fri 2026-12-11 23:21:55 C"}
+{"ts": "2026-12-11T23:19:58.432256+00:00", "id": "eac772e1", "agente": "hermes", "herramienta": "estado_servicio", "nodo": "nodo4-postgres", "resultado": "ok", "detalle": "[\n    {\n        \"Id\": \"73febc95912a5072dd4e116574dded684eca3bd6545ddf2124b19a7cec39250d\",\n        \"Created\": \"2026-12-11T22:23:27.984134045Z\",\n        \"Path\": \"docker-entrypoint.sh\",\n        \"Args\": ["}
+{"ts": "2026-12-11T23:19:58.827077+00:00", "id": "c9065173", "agente": "hermes", "herramienta": "estado_servicio", "nodo": "nodo5-docker", "resultado": "ok", "detalle": "[\n    {\n        \"Id\": \"2c5c04d8a9bc26427a498eb9adb32d43fd5aa74b00e40981b57a2c363c802823\",\n        \"Created\": \"2026-12-11T22:24:54.100656765Z\",\n        \"Path\": \"/docker-entrypoint.sh\",\n        \"Args\": "}
+{"ts": "2026-12-11T23:19:58.970457+00:00", "id": "863fd3e3", "agente": "hermes", "herramienta": "leer_registros", "nodo": "nodo1-apache", "resultado": "ok", "detalle": "2026-12-11T23:19:28+01:00 nodo1-apache systemd[1]: apache2.service: Deactivated successfully.\n2026-12-11T23:19:28+01:00 nodo1-apache systemd[1]: Stopped apache2.service - The Apache HTTP Server.\n2026-"}
+{"ts": "2026-12-11T23:19:59.096377+00:00", "id": "bb4088f2", "agente": "hermes", "herramienta": "espacio_disco", "nodo": "nodo3-mariadb", "resultado": "ok", "detalle": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        20G  2.6G   17G  14% /"}
+{"ts": "2026-12-11T23:19:59.260376+00:00", "id": "8f15d404", "agente": "hermes", "herramienta": "validar_configuracion", "nodo": "nodo2-nginx", "resultado": "ok", "detalle": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"}
+{"ts": "2026-12-11T23:19:59.460891+00:00", "id": "a920f447", "agente": "hermes", "herramienta": "consultas_activas_bd", "nodo": "nodo3-mariadb", "resultado": "ok", "detalle": ""}
+{"ts": "2026-12-11T23:19:59.757688+00:00", "id": "d704dbbe", "agente": "hermes", "herramienta": "consultas_activas_bd", "nodo": "nodo4-postgres", "resultado": "ok", "detalle": "pid | usename | state | wait_event_type | duracion | bloqueado_por | consulta \n-----+---------+-------+-----------------+----------+---------------+----------\n(0 rows)"}
+rc=0
+### tail auditoria.jsonl
+{"ts": "2026-12-11T23:19:58.009628+00:00", "id": "09e62b48", "agente": "hermes", "herramienta": "estado_servicio", "nodo": "nodo3-mariadb", "resultado": "ok", "detalle": "● mariadb.service - MariaDB 11.8.9 database server\n     Loaded: loaded (/usr/lib/systemd/system/mariadb.service; enabled; preset: enabled)\n     Active: active (running) since Fri 2026-12-11 23:21:55 C"}
+{"ts": "2026-12-11T23:19:58.432256+00:00", "id": "eac772e1", "agente": "hermes", "herramienta": "estado_servicio", "nodo": "nodo4-postgres", "resultado": "ok", "detalle": "[\n    {\n        \"Id\": \"73febc95912a5072dd4e116574dded684eca3bd6545ddf2124b19a7cec39250d\",\n        \"Created\": \"2026-12-11T22:23:27.984134045Z\",\n        \"Path\": \"docker-entrypoint.sh\",\n        \"Args\": ["}
+{"ts": "2026-12-11T23:19:58.827077+00:00", "id": "c9065173", "agente": "hermes", "herramienta": "estado_servicio", "nodo": "nodo5-docker", "resultado": "ok", "detalle": "[\n    {\n        \"Id\": \"2c5c04d8a9bc26427a498eb9adb32d43fd5aa74b00e40981b57a2c363c802823\",\n        \"Created\": \"2026-12-11T22:24:54.100656765Z\",\n        \"Path\": \"/docker-entrypoint.sh\",\n        \"Args\": "}
+{"ts": "2026-12-11T23:19:58.970457+00:00", "id": "863fd3e3", "agente": "hermes", "herramienta": "leer_registros", "nodo": "nodo1-apache", "resultado": "ok", "detalle": "2026-12-11T23:19:28+01:00 nodo1-apache systemd[1]: apache2.service: Deactivated successfully.\n2026-12-11T23:19:28+01:00 nodo1-apache systemd[1]: Stopped apache2.service - The Apache HTTP Server.\n2026-"}
+{"ts": "2026-12-11T23:19:59.096377+00:00", "id": "bb4088f2", "agente": "hermes", "herramienta": "espacio_disco", "nodo": "nodo3-mariadb", "resultado": "ok", "detalle": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        20G  2.6G   17G  14% /"}
+{"ts": "2026-12-11T23:19:59.260376+00:00", "id": "8f15d404", "agente": "hermes", "herramienta": "validar_configuracion", "nodo": "nodo2-nginx", "resultado": "ok", "detalle": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"}
+{"ts": "2026-12-11T23:19:59.460891+00:00", "id": "a920f447", "agente": "hermes", "herramienta": "consultas_activas_bd", "nodo": "nodo3-mariadb", "resultado": "ok", "detalle": ""}
+{"ts": "2026-12-11T23:19:59.757688+00:00", "id": "d704dbbe", "agente": "hermes", "herramienta": "consultas_activas_bd", "nodo": "nodo4-postgres", "resultado": "ok", "detalle": "pid | usename | state | wait_event_type | duracion | bloqueado_por | consulta \n-----+---------+-------+-----------------+----------+---------------+----------\n(0 rows)"}

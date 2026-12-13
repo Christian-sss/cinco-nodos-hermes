@@ -1,0 +1,14 @@
+### Hermes (firing)
+2026-12-12 01:11:39,579 INFO [20261212_011129_ac30befb] agent.conversation_loop: Turn ended: reason=text_response(finish_reason=stop) model=
+2026-12-12 01:12:35,922 INFO [20261212_011229_06967722] agent.conversation_loop: Turn ended: reason=text_response(finish_reason=stop) model=
+### OpenClaw (hooks)
+2026-12-12T01:11:33.663+01:00 [hooks] hook agent run completed runId=e3e33923-5caa-4776-b941-2f4bf36e81cd status=ok model=gemini-3.6-flash
+2026-12-12T01:12:30.763+01:00 [hooks] hook agent run completed runId=4b52446a-6136-41fd-b1f2-c88a5601b9b1 status=error summary=⚠️ Google AI Studio (gemini-3.6-flash) is rate-limited. The provider 
+### auditoria del flujo
+{"ts":"2026-12-12T00:11:36.297012+00:00","agente":"hermes","herramienta":"estado_servicio","nodo":"nodo2-nginx","resultado":"ok"}
+{"ts":"2026-12-12T00:11:36.451908+00:00","agente":"hermes","herramienta":"leer_registros","nodo":"nodo2-nginx","resultado":"ok"}
+{"ts":"2026-12-12T00:11:36.595568+00:00","agente":"hermes","herramienta":"espacio_disco","nodo":"nodo2-nginx","resultado":"ok"}
+{"ts":"2026-12-12T00:11:36.759990+00:00","agente":"hermes","herramienta":"validar_configuracion","nodo":"nodo2-nginx","resultado":"ok"}
+2
+{"ts":"2026-12-12T01:01:27.136995+00:00","agente":"hermes","herramienta":"validar_configuracion","nodo":"nodo2-nginx"}
+["agente","detalle","herramienta","id","nodo","resultado","ts"]

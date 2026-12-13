@@ -1,0 +1,14 @@
+### Auditoría (ops-mcp)
+{"ts":"2026-12-12T02:34:27.142571+00:00","id":"d24df5cf","agente":"hermes","herramienta":"espacio_disco","resultado":"ok","detalle":"Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        20G   18G  1.4G  93% /"}
+{"ts":"2026-12-12T02:34:27.352969+00:00","id":"6199cc7a","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"contenedor: running | en ejecución: True | código de salida: 0 | sin memoria (OOM): False | error: - | iniciad"}
+{"ts":"2026-12-12T02:34:27.547910+00:00","id":"7fe08bcf","agente":"hermes","herramienta":"leer_registros","resultado":"ok","detalle":"fixing permissions on existing directory /var/lib/postgresql/data ... ok\ncreating subdirectories ... ok\nselect"}
+{"ts":"2026-12-12T02:34:30.136070+00:00","id":"70ded289","agente":"hermes","herramienta":"reiniciar_servicio","resultado":"bloqueado","detalle":"disco al 93%"}
+{"ts":"2026-12-12T02:35:36.357681+00:00","id":"a56f365e","agente":"openclaw","herramienta":"estado_servicio","resultado":"ok","detalle":"contenedor: running | en ejecución: True | código de salida: 0 | sin memoria (OOM): False | error: - | iniciad"}
+### Hermes → Telegram
+🔴 nodo4-postgres · disco
+Causa probable: Espacio en disco en la partición raíz `/` por debajo del 10% (93% utilizado, 1.4 GB libres).
+Acción: Intento de reinicio del servicio PostgreSQL.
+Resultado: Bloqueado por la política de ops-mcp debido a espacio insuficiente en disco.
+Escalamiento: Admin; se necesita liberar espacio en el disco del nodo.
+### OpenClaw → Telegram
+⚠️ No coincide: nodo4-postgres · disco — Hermes intentó reiniciar el servicio pero fue bloqueado por el estado del disco (93% de ocupación), por lo que el problema persiste aunque el contenedor se encuentra en ejecución. Escalar a Admin.

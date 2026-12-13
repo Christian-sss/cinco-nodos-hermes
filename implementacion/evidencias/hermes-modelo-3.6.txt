@@ -1,0 +1,5 @@
+✓ Set model.default = gemini-3.6-flash in /home/hermes/.hermes/config.yaml
+default: gemini-3.6-flash
+provider: gemini
+active
+{"status": "ok", "platform": "webhook"}

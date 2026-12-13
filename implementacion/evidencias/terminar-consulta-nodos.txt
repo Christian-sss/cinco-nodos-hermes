@@ -1,0 +1,14 @@
+/tmp/opsbot.nuevo: parsed OK
+== nodo3-mariadb
+opsbot ALL=(root) NOPASSWD: /usr/bin/systemctl status mariadb, /usr/bin/systemctl is-active mariadb, /usr/bin/systemctl restart mariadb, /usr/local/sbin/ops-procesos-bd, /usr/local/sbin/ops-terminar-consulta [0-9]*
+-rwxr-xr-x 1 root root 240 Dec 12 05:21 /usr/local/sbin/ops-terminar-consulta
+sudo: a password is required
+rc=1
+1
+/tmp/opsbot.nuevo: parsed OK
+== nodo4-postgres
+opsbot ALL=(root) NOPASSWD: /usr/bin/docker ps *, /usr/bin/docker inspect postgres, /usr/bin/docker logs --tail 200 postgres, /usr/bin/docker start postgres, /usr/bin/docker restart postgres, /usr/local/sbin/ops-procesos-bd, /usr/local/sbin/ops-terminar-consulta [0-9]*
+-rwxr-xr-x 1 root root 296 Dec 12 05:22 /usr/local/sbin/ops-terminar-consulta
+sudo: a password is required
+rc=1
+1

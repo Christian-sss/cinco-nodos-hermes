@@ -1,0 +1,31 @@
+PR-01 Caída de Apache (systemctl stop apache2 en nodo1) — 3 ejecuciones espaciadas ≥16 min
+
+prueba  ejecucion  falla         firing        reinicio_id  recuperado    verificado    MTTD_s  MTTR_s  t_verificado_s  criterio_MTTD<120s  criterio_MTTR<300s  verificado_openclaw
+PR-01   1          02:07:03.523  02:07:19.167  f6c88578     02:07:28.557  02:08:29.627  15.6    25.0    86.1            cumple              cumple              si
+PR-01   2          02:23:41.928  02:23:58.636  ce0cc50b     02:24:08.079  02:25:39.602  16.7    26.2    117.7           cumple              cumple              si
+PR-01   3          02:40:30.763  02:40:43.731  c26e7cc0     02:40:54.210  02:42:03.770  13.0    23.4    93.0            cumple              cumple              si
+
+Ejecución 3 — auditoría y respuestas:
+### Auditoría (ops-mcp)
+{"ts":"2026-12-12T01:40:51.433014+00:00","id":"33895dc5","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"○ apache2.service - The Apache HTTP Server\n     Loaded: loaded (/usr/lib/systemd/system/ap"}
+{"ts":"2026-12-12T01:40:51.618323+00:00","id":"6e1f4f70","agente":"hermes","herramienta":"leer_registros","resultado":"ok","detalle":"2026-12-11T23:19:25+01:00 nodo1-apache systemd[1]: Starting apache2.service - The Apache H"}
+{"ts":"2026-12-12T01:40:51.799468+00:00","id":"36388d01","agente":"hermes","herramienta":"espacio_disco","resultado":"ok","detalle":"Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       9.8G  2.2G  7.2G  24% /"}
+{"ts":"2026-12-12T01:40:51.995291+00:00","id":"2791d5b1","agente":"hermes","herramienta":"validar_configuracion","resultado":"ok","detalle":"AH00558: apache2: Could not reliably determine the server's fully qualified domain name, u"}
+{"ts":"2026-12-12T01:40:53.280173+00:00","id":"c26e7cc0","agente":"hermes","herramienta":"reiniciar_servicio","resultado":"ok","detalle":"Servicio apache2 detenido, configuración válida y espacio en disco correcto. | active"}
+{"ts":"2026-12-12T01:40:54.115833+00:00","id":"6a320749","agente":"hermes","herramienta":"estado_servicio","resultado":"ok","detalle":"● apache2.service - The Apache HTTP Server\n     Loaded: loaded (/usr/lib/systemd/system/ap"}
+{"ts":"2026-12-12T01:41:59.408723+00:00","id":"ae9800be","agente":"openclaw","herramienta":"estado_servicio","resultado":"ok","detalle":"● apache2.service - The Apache HTTP Server\n     Loaded: loaded (/usr/lib/systemd/system/ap"}
+### Hermes → Telegram
+🟢 nodo1-apache · apache2
+Causa probable: El servicio apache2 se encontraba detenido de forma inexperada.
+Acción: Reinicio del servicio tras verificar configuración con sintaxis correcta y espacio en disco suficiente.
+Resultado: Servicio reiniciado con éxito y verificado en estado active (running).
+Escalamiento: no requiere
+--
+🟢 nodo1-apache · apache2
+Causa probable: Intermitencia temporal en la sonda HTTP (alerta resuelta automáticamente).
+Acción: ninguna
+Resultado: el servicio se encuentra operativo por sí mismo.
+Escalamiento: no requiere
+--
+### OpenClaw → Telegram
+✅ Verificado: nodo1-apache · apache2 — Hermes ejecutó el reinicio (id: c26e7cc0) y el estado actual es activo (running).

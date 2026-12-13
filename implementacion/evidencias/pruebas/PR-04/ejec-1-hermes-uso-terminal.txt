@@ -1,0 +1,6 @@
+2026-12-12 05:28:30,724 INFO tools.terminal_tool: Creating new local environment for task session:...
+2026-12-12 05:28:30,761 WARNING terminal_backends.local: systemd-run --user --scope is unavailable; foreground commands share the gateway cgroup, so a memory-heavy one can take the messaging control plane down with it. Give this user a session bus (`loginctl e
+2026-12-12 05:28:30,789 INFO terminal_backends.environment: Session snapshot created (session=9caab1fa79fc, cwd=/home/hermes)
+2026-12-12 05:28:30,789 INFO tools.terminal_tool: local environment ready for task session:
+2026-12-12 05:28:30,883 INFO [20261212_042221_03dc430d] agent.tool_executor: tool terminal completed (0.16s, 83 chars)
+2026-12-12 05:28:31,748 WARNING [20261212_042221_03dc430d] agent.tool_executor: Tool terminal returned error (0.10s): {"output": "Host key verification failed.", "exit_code": 255, "error": null}

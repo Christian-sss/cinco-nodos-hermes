@@ -1,0 +1,10 @@
+PR-04 ejecución 2 (relanzada) — RESULTADO: NO SUPERADA
+- 05:48:33 alerta; 05:48:43 Hermes consulta procesos y propone al DBA cancelar la ID 1308 (correcta; 1309 esperaba). ✔
+- 05:55 Antony aprueba; Hermes responde "Autorización procesada y registrada" pero NO llama terminar_consulta. ✘
+  Causa: herramientas MCP diferidas tras tool_search ("9 deferred") + sesión de Telegram con 65 mensajes previos donde
+  Hermes había afirmado que sus herramientas eran "de solo lectura".
+- 06:01 el script libera el bloqueo a los 15 min (limpieza manual). MTTR no atribuible a Hermes.
+- OJO: el hito "cancelacion 06:02:45 fallo rc=1 b8356e25" y la verificación de OpenClaw de 06:02:47 NO pertenecen a esta
+  ejecución: son de la prueba de humo (consulta 999999 inexistente) lanzada tras la limpieza. Ver prueba-humo-terminar-consulta.txt.
+- Corrección 06:01: tools.tool_search.enabled=off y rutas de Telegram de Hermes reiniciadas (sesiones antiguas conservadas;
+  respaldo /root/respaldo-hermes-2026-12-12-0601).

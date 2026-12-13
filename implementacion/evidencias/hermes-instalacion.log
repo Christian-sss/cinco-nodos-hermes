@@ -1,0 +1,92 @@
+Status: install ok installed
+  → Installing Python dependencies…
+  ✓ Installing Python dependencies
+  → Preparing Node dependencies…
+  ✓ Preparing Node dependencies
+  → Building the TUI…
+  ✓ Building the TUI
+  → Building the web UI…
+  ✓ Building the web UI
+  ✓ Model catalog cache refreshed from checkout
+
+→ Syncing bundled skills...
+  + 44 new: youtube-content, competitor-news-monitor, grounded-citations, arxiv, codex, hermes-agent, claude-code, computer-use, manim-video, songwriting-and-ai-music, ascii-video, p5js, popular-web-designs, claude-design, baoyu-infographic, architecture-diagram, humanizer, imessage, apple-notes, findmy, apple-reminders, blocked-page-recovery, xurl, email-inbox-triage, himalaya, obsidian, github, requesting-code-review, dogfood, simplify-code, spike, test-driven-development, systematic-debugging, codebase-inspection, microsoft-office, weekly-review-planning, pdf, teams-meeting-pipeline, maps, google-workspace, document-to-action-items, product-price-monitor, meeting-action-items, sdlc-review
+
+→ Syncing bundled skills to all profiles...
+  default: up to date
+
+→ Checking configuration for new options...
+  ✓ Configuration is up to date
+  · timing google: fetch+place 7.2s, enable+deps 0.0s, load 0.4s, total 7.5s (ok)
+  ✓ Installed default plugin 'google' for profile 'default'
+  · timing hermes-mobile-app-connector: fetch+place 6.6s, enable+deps 0.0s, load 0.5s, total 7.1s (ok)
+  ✓ Installed default plugin 'hermes-mobile-app-connector' for profile 'default'
+  · timing qqbot: fetch+place 4.6s, enable+deps 0.0s, load 0.5s, total 5.1s (ok)
+  ✓ Installed default plugin 'qqbot' for profile 'default'
+  · timing weixin: fetch+place 3.9s, enable+deps 0.0s, load 0.6s, total 4.5s (ok)
+  ✓ Installed default plugin 'weixin' for profile 'default'
+default plugins pass: lock wait 0.0s, installs 24.5s, 1 home(s), installed ['google', 'hermes-mobile-app-connector', 'qqbot', 'weixin'], owed none
+
+✓ Install complete! [detached @ 750c82d8c6]
+
+ℹ Skill curator
+  Background skill maintenance is enabled. First pass is deferred ~7d after installation; only agent-created skills are in scope and nothing is ever auto-deleted (archive is recoverable).
+  Preview now:  hermes curator run --dry-run
+  Pause it:     hermes curator pause
+  Docs:         https://hermes-agent.nousresearch.com/docs/user-guide/features/curator
+✓ added ~/.local/bin to PATH in /home/hermes/.bashrc
+✓ app products and hermes command ready
+✓ Gateway service declined. Install it any time: hermes gateway install
+✓ Hermes Agent install complete. Run: hermes
+→ Reload your shell to use hermes: open a new terminal, or run: source ~/.bashrc
+rc=0
+### version
+Hermes Agent v1.0.2 (2026.9.24) · stable · local 750c82d8c6ea
+Install directory: /home/hermes/.hermes/hermes-agent
+Install method: git
+Python: 3.14.9
+OpenAI SDK: 2.54.0
+### .env intacto
+-rw------- 1 hermes hermes 208 Dec 12 00:05 /home/hermes/.hermes/.env
+### mcp help
+usage: hermes mcp [-h]
+                  {add,remove,rm,list,ls,get,test,configure,config,login,reauth,logout,enable,disable} ...
+
+Manage MCP server connections. Use 'hermes mcp add <name> <url>' or 'hermes
+mcp add <name> -- <cmd...>' to connect a server.
+
+positional arguments:
+  {add,remove,rm,list,ls,get,test,configure,config,login,reauth,logout,enable,disable}
+    add                 Add an MCP server
+    remove (rm)         Remove an MCP server
+    list (ls)           List configured MCP servers
+    get                 Show details for an MCP server
+    test                Probe an MCP server connection (alias for `get
+                        --probe`)
+    configure (config)  Toggle tool selection
+    login (reauth)      Authenticate an OAuth MCP server
+    logout              Clear stored OAuth tokens without removing config
+    enable              Enable a configured or plugin MCP server
+    disable             Disable a configured or plugin MCP server
+
+options:
+  -h, --help            show this help message and exit
+usage: hermes mcp add [-h] [--url URL] [--command MCP_COMMAND] [--args ...]
+                      [--auth {oauth,header}] [--preset PRESET]
+                      [--env [ENV ...]]
+                      name [target ...]
+
+positional arguments:
+  name                  Server name (used as config key)
+  target                Endpoint URL or `-- <cmd> [args...]`
+
+options:
+  -h, --help            show this help message and exit
+  --url URL             HTTP/SSE endpoint URL
+  --command MCP_COMMAND
+                        Stdio command (e.g. npx)
+  --args ...            Arguments for stdio command
+  --auth {oauth,header}
+                        Auth method
+  --preset PRESET       Known MCP preset name
+  --env [ENV ...]       Environment variables for stdio servers (KEY=VALUE)

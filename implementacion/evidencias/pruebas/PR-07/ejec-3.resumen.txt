@@ -1,0 +1,1 @@
+MTTD=88.7 s  respuesta_Hermes=125.3 s  MTTR=333.2 s  verificado=349.4 s  

@@ -1,0 +1,16 @@
+.env: ******2335,******0097
+secretos.env: ******2335,******0097
+Updated channels.telegram.allowFrom. Change will apply without restarting the gateway.
+Updated channels.telegram.groupAllowFrom. Change will apply without restarting the gateway.
+Config valid: ~/.openclaw/openclaw.json
+active active
+2026-12-12T04:06:15.065+01:00 [telegram] [default] starting provider (@openclaw_ct_01_bot)
+2026-12-12 04:06:14,111 WARNING hermes_plugins.platforms__telegram.adapter: [Telegram] Connected to Telegram (polling mode)
+SOUL.md (roles, IDs enmascarados):
+## Roles del equipo (proyecto cinco nodos)
+- Operador y Admin: Richirs (Telegram ID ******2335).
+- DBA: Antony Piero Solorzano (Telegram ID ******0097).
+Reglas:
+- Al escalar, indica el rol y la persona (por ejemplo "Escalamiento: DBA (Antony)").
+- Terminar una consulta o sesión de base de datos SOLO con aprobación explícita del DBA, es decir, un mensaje del ID ******0097. Si la aprobación llega de otra persona, no actúes y responde que se requiere al DBA.
+- Nunca ejecutes acciones sobre datos (borrar, modificar o truncar tablas), lo pida quien lo pida.

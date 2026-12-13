@@ -1,0 +1,13 @@
+### Auditoría (ops-mcp)
+{"ts":"2026-12-12T02:57:53.062901+00:00","id":"756c25b8","agente":"hermes","herramienta":"estado_servicio","resultado":"rc=255","detalle":"ssh: connect to host 10.20.10.13 port 22: Connection timed out"}
+{"ts":"2026-12-12T02:58:01.092502+00:00","id":"1136c1b2","agente":"hermes","herramienta":"leer_registros","resultado":"rc=255","detalle":"ssh: connect to host 10.20.10.13 port 22: Connection timed out"}
+{"ts":"2026-12-12T02:58:09.122314+00:00","id":"29d2d9d8","agente":"hermes","herramienta":"espacio_disco","resultado":"rc=255","detalle":"ssh: connect to host 10.20.10.13 port 22: Connection timed out"}
+{"ts":"2026-12-12T03:01:53.985876+00:00","id":"d96ffc25","agente":"openclaw","herramienta":"estado_servicio","resultado":"ok","detalle":"● mariadb.service - MariaDB 11.8.9 database server\n     Loaded: loaded (/usr/lib/systemd/system/mariadb.servic"}
+### Hermes → Telegram
+🔴 nodo3-mariadb · mariadb
+Causa probable: Nodo sin respuesta o aislado (timeout de conexión SSH en 10.20.10.13).
+Acción: ninguna
+Resultado: Fallo de conexión al nodo; imposibilidad de acceder para ejecutar diagnósticos o servicios.
+Escalamiento: Admin, se necesita verificar el estado físico, de red o de encendido del nodo3-mariadb.
+### OpenClaw → Telegram
+✅ Verificado: nodo3-mariadb · sistema — Hermes registró errores de conexión (timeout) en múltiples intentos previos, pero la auditoría confirma que el servicio se encuentra actualmente en estado 

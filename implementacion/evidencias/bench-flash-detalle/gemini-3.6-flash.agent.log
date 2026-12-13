@@ -1,0 +1,116 @@
+Traceback (most recent call last):
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3652, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2416, in _with_stream_emitters
+    response = run()
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3653, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3630, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3007, in _call_chat_completions
+    for chunk in _iter_provider_stream_chunks(stream, response=lambda: self._attempt_stream_response):
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 282, in _iter_provider_stream_chunks
+    yield from stream
+  File "/home/hermes/.hermes/hermes-agent/agent/relay_llm.py", line 488, in __next__
+    chunk = next(self._stream, self)  # self: exhausted sentinel
+  File "/home/hermes/.hermes/runtime/provider-plugins/owned-3k4niro6/_hermes_user_provider_0de3bcdb45_google_bc99db74476c/google/client.py", line 126, in _interactions_stream
+    raise self._http_error(response, read_streaming_error_body(response))
+_hermes_user_provider_0de3bcdb45_google_bc99db74476c.native_adapter.GeminiAPIError: Gemini HTTP 503 (service_unavailable): gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.
+Traceback (most recent call last):
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3652, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ~~~~~~~~~~~~~~~~~~~~~^
+        self.agent, lambda: self._call_wire(stream_attempt_id))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 2416, in _with_stream_emitters
+    response = run()
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3653, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3630, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 3007, in _call_chat_completions
+    for chunk in _iter_provider_stream_chunks(stream, response=lambda: self._attempt_stream_response):
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/hermes-agent/agent/chat_completion_helpers.py", line 282, in _iter_provider_stream_chunks
+    yield from stream
+  File "/home/hermes/.hermes/hermes-agent/agent/relay_llm.py", line 488, in __next__
+    chunk = next(self._stream, self)  # self: exhausted sentinel
+  File "/home/hermes/.hermes/runtime/provider-plugins/owned-vxn9cudi/_hermes_user_provider_0de3bcdb45_google_bc99db74476c/google/client.py", line 128, in _interactions_stream
+    chunks = wire.translate_stream_event(event, model, state)
+  File "/home/hermes/.hermes/runtime/provider-plugins/owned-vxn9cudi/_hermes_user_provider_0de3bcdb45_google_bc99db74476c/google/interactions.py", line 568, in translate_stream_event
+    return handler(event, model, state) if handler else []
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hermes/.hermes/runtime/provider-plugins/owned-vxn9cudi/_hermes_user_provider_0de3bcdb45_google_bc99db74476c/google/interactions.py", line 547, in _on_completed
+    raise interaction_error(interaction.get("errors"))
+_hermes_user_provider_0de3bcdb45_google_bc99db74476c.native_adapter.GeminiAPIError: Gemini interaction error (malformed_tool_call): Model generated invalid JSON syntax and the output could not be parsed. Please retry the request. If the issue persists, include this error message in the retry prompt to instruct the model to produce valid JSON.
+2026-12-12 00:48:33,087 INFO tools.deferral: tool_search activated (tier 1): 17 core/visible tools kept, 14 deferred (~5347 tokens), listing full (budget ~4000 tokens)
+2026-12-12 00:48:33,103 INFO gateway.run: Model context warmed: gemini-3.6-flash -> 1048576 tokens (detected)
+2026-12-12 00:48:33,104 INFO gateway.run: Turn machinery warmed in 0.6s (20 tool schema(s) materialized)
+2026-12-12 00:48:33,283 INFO aiohttp.access: 127.0.0.1 [12/Dec/2026:00:48:33 +0100] "GET /health HTTP/1.1" 200 198 "-" "curl/8.14.1"
+2026-12-12 00:48:33,297 INFO gateway.platforms.webhook: [webhook] POST event=unknown route=alertas prompt_len=1416 delivery=a83691812dd54cf1b568c89d137014dd
+2026-12-12 00:48:33,297 ERROR gateway.platforms.webhook: [webhook] Delivery a83691812dd54cf1b568c89d137014dd on route alertas refused (profile_mismatch)
+2026-12-12 00:48:33,299 INFO aiohttp.access: 127.0.0.1 [12/Dec/2026:00:48:33 +0100] "POST /webhooks/alertas HTTP/1.1" 503 231 "-" "curl/8.14.1"
+2026-12-12 00:48:36,312 INFO gateway.platforms.webhook: [webhook] POST event=unknown route=alertas prompt_len=1416 delivery=6399a7a71d6d47b5b8cfe051616e7e2a
+2026-12-12 00:48:36,313 ERROR gateway.platforms.webhook: [webhook] Delivery 6399a7a71d6d47b5b8cfe051616e7e2a on route alertas refused (profile_mismatch)
+2026-12-12 00:48:36,315 INFO aiohttp.access: 127.0.0.1 [12/Dec/2026:00:48:36 +0100] "POST /webhooks/alertas HTTP/1.1" 503 231 "-" "curl/8.14.1"
+2026-12-12 00:48:39,328 INFO gateway.platforms.webhook: [webhook] POST event=unknown route=alertas prompt_len=1416 delivery=87042f13ab584996a9ef6d8c59025e04
+2026-12-12 00:48:39,329 ERROR gateway.platforms.webhook: [webhook] Delivery 87042f13ab584996a9ef6d8c59025e04 on route alertas refused (profile_mismatch)
+2026-12-12 00:48:39,329 INFO aiohttp.access: 127.0.0.1 [12/Dec/2026:00:48:39 +0100] "POST /webhooks/alertas HTTP/1.1" 503 231 "-" "curl/8.14.1"
+2026-12-12 00:48:42,343 INFO gateway.platforms.webhook: [webhook] POST event=unknown route=alertas prompt_len=1416 delivery=eb2fa5db9bda4ef19ed5edd1072dbea1
+2026-12-12 00:48:42,343 ERROR gateway.platforms.webhook: [webhook] Delivery eb2fa5db9bda4ef19ed5edd1072dbea1 on route alertas refused (profile_mismatch)
+2026-12-12 00:48:42,344 INFO aiohttp.access: 127.0.0.1 [12/Dec/2026:00:48:42 +0100] "POST /webhooks/alertas HTTP/1.1" 503 231 "-" "curl/8.14.1"
+2026-12-12 00:48:43,109 INFO plugins.platforms.telegram.telegram_network: [Telegram] Using sticky IPv4 Telegram API path 149.154.166.110 (dual-stack hostname tried last — #87015)
+2026-12-12 00:48:43,109 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] Telegram polling confirmed healthy: getUpdates progressing (generation 1)
+2026-12-12 00:48:43,114 WARNING hermes_plugins.platforms__telegram.adapter: [Telegram] Connected to Telegram (polling mode)
+2026-12-12 00:48:43,121 INFO gateway.run: ✓ webhook connected
+2026-12-12 00:48:43,124 INFO gateway.run: ✓ telegram connected
+2026-12-12 00:48:43,161 INFO gateway.run: Gateway running with 2 platform(s)
+2026-12-12 00:48:43,174 INFO gateway.run: Channel directory built: 1 target(s)
+2026-12-12 00:48:43,462 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] set_my_commands OK for scope BotCommandScopeDefault (60 cmds)
+2026-12-12 00:48:43,625 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] set_my_commands OK for scope BotCommandScopeAllPrivateChats (60 cmds)
+2026-12-12 00:48:43,779 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] set_my_commands OK for scope BotCommandScopeAllGroupChats (60 cmds)
+2026-12-12 00:48:43,780 INFO hermes_plugins.platforms__telegram.adapter: [Telegram] Telegram menu: 60 commands registered, 42 hidden (over 60 limit). Use /help <page> for the full list.
+2026-12-12 00:48:44,354 INFO gateway.run: Sent home-channel startup notification to telegram:ID_GRUPO_ENMASCARADO
+2026-12-12 00:48:44,367 INFO gateway.run: Press Ctrl+C to stop
+2026-12-12 00:48:44,370 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/home/hermes/.hermes/kanban/.dispatcher.lock)
+2026-12-12 00:48:44,371 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=7 (set kanban.max_in_progress in config.yaml to override)
+2026-12-12 00:48:44,520 INFO gateway.run: Cron scheduler will tick 1 profile(s): ['default']
+2026-12-12 00:48:44,522 INFO cron.scheduler_provider: In-process cron scheduler started (interval=60s)
+2026-12-12 00:48:44,526 INFO cron.scheduler_provider: Multiplex cron scheduler started for 1 profile(s): ['default'] (re-enumerated every cycle)
+2026-12-12 00:48:44,524 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-12-12 00:48:44,574 INFO hermes_cli.mem_trim: memory trim: reason=messaging gateway housekeeping malloc_trim=1 collected=False rss_kib=353200->349280 rss_anon_kib=320428->316508 threads=23 duration_ms=1.2
+2026-12-12 00:48:45,589 INFO gateway.platforms.webhook: [webhook] POST event=unknown route=alertas prompt_len=1416 delivery=c11eba0417784795b62311b039ab8030
+2026-12-12 00:48:45,707 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/hermes-mobile-app-connector/
+2026-12-12 00:48:45,714 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/hermes-achievements/
+2026-12-12 00:48:45,798 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/kanban/
+2026-12-12 00:48:45,833 INFO aiohttp.access: 127.0.0.1 [12/Dec/2026:00:48:45 +0100] "POST /webhooks/alertas HTTP/1.1" 202 279 "-" "curl/8.14.1"
+2026-12-12 00:48:45,857 INFO gateway.run: inbound message: platform=webhook user=h:fa06d16c5c chat=h:94553f1d8e msg_len=1416 reply_to_id=None
+2026-12-12 00:48:45,967 INFO run_agent: gemini client created from provider profile (agent_init, shared=True) thread=hermes-gateway_1:140117677151936 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3.6-flash
+2026-12-12 00:48:45,987 INFO tools.deferral: tool_search activated (tier 1): 0 core/visible tools kept, 8 deferred (~702 tokens), listing full (budget ~4000 tokens)
+2026-12-12 00:48:46,082 INFO [20261212_004845_d96f1756] agent.turn_context: conversation turn: session=20261212_004845_d96f1756 model=gemini-3.6-flash provider=gemini platform=webhook history=0 msg='Eres el OPERADOR de guardia de una plataforma de 5 nodos Linux. Llegó esta alert...'
+2026-12-12 00:48:46,131 INFO agent.auxiliary_client: Auxiliary auto-detect: using main provider gemini (gemini-3.6-flash)
+2026-12-12 00:48:46,132 INFO agent.auxiliary_client: Auxiliary title_generation: using gemini (gemini-3.6-flash) at https://generativelanguage.googleapis.com/v1beta
+2026-12-12 00:48:46,170 INFO run_agent: gemini client created from provider profile (chat_completion_stream_request, shared=False) thread=Thread-15 (<lambda>):140117439121088 provider=gemini base_url=https://generativelanguage.googleapis.com/v1beta model=gemini-3.6-flash
+2026-12-12 00:48:49,372 INFO gateway.run: kanban dispatcher: embedded in gateway (interval=60.0s)
+2026-12-12 00:48:50,231 INFO [20261212_004845_d96f1756] agent.conversation_loop: API call #1: model=gemini-3.6-flash provider=gemini in=2616 out=617 total=3233 latency=4.1s id=chatcmpl-c71ce72b1164
+2026-12-12 00:48:50,233 INFO [20261212_004845_d96f1756] agent.prompt_cache_lifecycle.warmer: prompt cache warming stopped: cache window not guaranteed warm (refreshes=0, spent=$0.0000)
+2026-12-12 00:48:50,266 INFO [20261212_004845_d96f1756] agent.tool_executor: tool tool_search completed (0.01s, 1707 chars)
+2026-12-12 00:48:51,745 INFO [20261212_004845_d96f1756] agent.conversation_loop: API call #2: model=gemini-3.6-flash provider=gemini in=3787 out=125 total=3912 latency=1.5s id=chatcmpl-084fe8b4f239
+2026-12-12 00:48:51,761 INFO [20261212_004845_d96f1756] agent.tool_executor: tool tool_describe completed (0.00s, 1203 chars)
+2026-12-12 00:48:53,733 INFO [20261212_004845_d96f1756] agent.conversation_loop: API call #3: model=gemini-3.6-flash provider=gemini in=4234 out=180 total=4414 latency=2.0s id=chatcmpl-bbc82fc7dc38
+2026-12-12 00:48:54,131 INFO [20261212_004845_d96f1756] agent.tool_executor: tool mcp__ops__estado_servicio completed (0.35s, 915 chars)
+2026-12-12 00:48:54,304 INFO [20261212_004845_d96f1756] agent.tool_executor: tool mcp__ops__leer_registros completed (0.16s, 953 chars)
+2026-12-12 00:48:54,454 INFO [20261212_004845_d96f1756] agent.tool_executor: tool mcp__ops__espacio_disco completed (0.14s, 145 chars)
+2026-12-12 00:48:54,627 INFO [20261212_004845_d96f1756] agent.tool_executor: tool mcp__ops__validar_configuracion completed (0.16s, 188 chars)
+2026-12-12 00:48:59,364 INFO [20261212_004845_d96f1756] agent.conversation_loop: API call #4: model=gemini-3.6-flash provider=gemini in=5678 out=722 total=6400 latency=4.7s id=chatcmpl-8b424830a4f5
+2026-12-12 00:48:59,383 INFO [20261212_004845_d96f1756] agent.conversation_loop: Turn ended: reason=text_response(finish_reason=stop) model=gemini-3.6-flash api_calls=4/9223372036854775807 budget=4/9223372036854775807 tool_turns=3 last_msg_role=assistant response_len=320 session=20261212_004845_d96f1756
+2026-12-12 00:48:59,429 INFO gateway.run: response ready: platform=webhook chat=webhook:v2:WyJkZWZhdWx0IiwiYWxlcnRhcyIsImMxMWViYTA0MTc3ODQ3OTViNjIzMTFiMDM5YWI4MDMwIl0 session=agent:main:webhook:webhook:webhook:v2:WyJkZWZhdWx0IiwiYWxlcnRhcyIsImMxMWViYTA0MTc3ODQ3OTViNjIzMTFiMDM5YWI4MDMwIl0:webhook:alertas time=13.6s api_calls=4 response=320 chars
+2026-12-12 00:48:59,490 INFO gateway.platforms.base: [Webhook] Sending response (320 chars) to webhook:v2:WyJkZWZhdWx0IiwiYWxlcnRhcyIsImMxMWViYTA0MTc3ODQ3OTViNjIzMTFiMDM5YWI4MDMwIl0

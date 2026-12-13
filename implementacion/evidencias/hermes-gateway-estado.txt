@@ -1,0 +1,8 @@
+● hermes-gateway.service - Hermes Agent gateway (Telegram + webhook de Alertmanager en 127.0.0.1:8644)
+     Loaded: loaded (/etc/systemd/system/hermes-gateway.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-12 00:35:31 CET; 4min 6s ago
+ Invocation: 1fef9d10531248e19c1e2668986c64af
+   Main PID: 12421 (hermes)
+
+{"status": "ok", "platform": "webhook"}
+LISTEN 0      128        127.0.0.1:8644       0.0.0.0:*   

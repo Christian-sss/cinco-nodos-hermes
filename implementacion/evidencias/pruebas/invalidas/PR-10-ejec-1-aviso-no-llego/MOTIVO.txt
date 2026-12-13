@@ -1,0 +1,2 @@
+INVÁLIDA: la notificación local de la Mac no llegó al operador (a las 05:29 UTC preguntó '¿ahora?' por el chat). La reacción de 310 s mide el fallo del aviso, no la reparación.
+Aclaración del operador (05:29 UTC): 'sí llegó la notificación pero no hice nada'. Se anula igualmente: el operador no identificó la notificación como la señal de actuar.

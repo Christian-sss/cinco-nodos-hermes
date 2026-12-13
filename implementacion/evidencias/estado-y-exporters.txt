@@ -1,0 +1,56 @@
+### estado Fri Dec 11 17:25:06 -05 2026
+apache	nodo1-apache	down
+blackbox_http	nodo1-apache	up
+blackbox_http	nodo2-nginx	up
+blackbox_http	nodo5-docker	up
+cadvisor	nodo5-docker	up
+mariadb	nodo3-mariadb	up
+nginx	nodo2-nginx	up
+node	nodo1-apache	up
+node	nodo2-nginx	up
+node	nodo3-mariadb	up
+node	nodo4-postgres	up
+node	nodo5-docker	up
+postgres	nodo4-postgres	up
+prometheus	127.0.0.1:9090	up
+
+## 10.20.10.11:9100
+go_gc_duration_seconds{quantile="0"} 1.455e-05
+go_gc_duration_seconds{quantile="0.25"} 3.058e-05
+go_gc_duration_seconds{quantile="0.5"} 3.887e-05
+## 10.20.10.11:9117
+## 10.20.10.12:9100
+go_gc_duration_seconds{quantile="0"} 1.289e-05
+go_gc_duration_seconds{quantile="0.25"} 4.0659e-05
+go_gc_duration_seconds{quantile="0.5"} 6.556e-05
+## 10.20.10.12:9113
+go_gc_duration_seconds{quantile="0"} 3.086e-05
+go_gc_duration_seconds{quantile="0.25"} 3.086e-05
+go_gc_duration_seconds{quantile="0.5"} 3.086e-05
+## 10.20.10.13:9100
+go_gc_duration_seconds{quantile="0"} 2.119e-05
+go_gc_duration_seconds{quantile="0.25"} 7.286e-05
+go_gc_duration_seconds{quantile="0.5"} 8.43e-05
+## 10.20.10.13:9104
+go_gc_duration_seconds{quantile="0"} 1.5269e-05
+go_gc_duration_seconds{quantile="0.25"} 3.073e-05
+go_gc_duration_seconds{quantile="0.5"} 4.141e-05
+## 10.20.10.14:9100
+go_gc_duration_seconds{quantile="0"} 1.2372e-05
+go_gc_duration_seconds{quantile="0.25"} 2.4061e-05
+go_gc_duration_seconds{quantile="0.5"} 3.0461e-05
+## 10.20.10.14:9187
+go_gc_duration_seconds{quantile="0"} 1.485e-05
+go_gc_duration_seconds{quantile="0.25"} 1.485e-05
+go_gc_duration_seconds{quantile="0.5"} 4.3883e-05
+## 10.20.10.15:9100
+go_gc_duration_seconds{quantile="0"} 1.8461e-05
+go_gc_duration_seconds{quantile="0.25"} 1.8461e-05
+go_gc_duration_seconds{quantile="0.5"} 2.1841e-05
+## 10.20.10.15:8080
+cadvisor_version_info{cadvisorRevision="85d18c6",cadvisorVersion="v0.53.0",dockerVersion="",kernelVersion="6.12.117+deb13-amd64",osVersion="Alpine Linux v3.18"} 1
+container_blkio_device_usage_total{container_label_maintainer="",container_label_org_opencontainers_image_created="",container_label_org_opencontainers_image_description="",container_label_org_opencontainers_image_licenses="",container_label_org_opencontainers_image_revision="",container_label_org_opencontainers_image_source="",container_label_org_opencontainers_image_title="",container_label_org_opencontainers_image_url="",container_label_org_opencontainers_image_version="",device="/dev/sda",id="/",image="",major="8",minor="0",name="",operation="Read"} 3.51583744e+08 1797027943503
+container_blkio_device_usage_total{container_label_maintainer="",container_label_org_opencontainers_image_created="",container_label_org_opencontainers_image_description="",container_label_org_opencontainers_image_licenses="",container_label_org_opencontainers_image_revision="",container_label_org_opencontainers_image_source="",container_label_org_opencontainers_image_title="",container_label_org_opencontainers_image_url="",container_label_org_opencontainers_image_version="",device="/dev/sda",id="/",image="",major="8",minor="0",name="",operation="Write"} 1.210369024e+09 1797027943503
+apache_accesses_total 86
+apache_connections{state="closing"} 0
+apache_connections{state="keepalive"} 0
